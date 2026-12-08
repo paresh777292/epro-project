@@ -93,10 +93,10 @@ $query_stmt->close();
         .label { font-size: 12px; color: #888; display: block; }
         .value { font-size: 16px; color: #333; font-weight: 500; }
 
-        .btn-group { display: flex; gap: 10px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
 
         .btn {
-            flex: 1;
+            flex: 1 1 45%;
             padding: 12px;
             border-radius: 8px;
             text-decoration: none;
@@ -135,7 +135,9 @@ $query_stmt->close();
 
     <div class="btn-group">
         <a href="../index.php" class="btn btn-home">Back to Shop</a>
-        <a href="logout.php" class="btn btn-logout">Sign Out</a>
+        <a href="my_orders.php" class="btn btn-home">My Orders</a>
+        <a href="wishlist.php" class="btn btn-home">Wishlist</a>
+        <a href="../logout.php" class="btn btn-logout">Sign Out</a>
     </div>
 </div>
 

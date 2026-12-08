@@ -301,7 +301,7 @@ if (isset($conn) && $conn) {
             <span>Live Store</span>
         </a>
 
-        <a href="admin_login.php" class="menu-card card-logout" onclick="return confirm('Do you really want to logout?');">
+        <a href="admin_login.php?logout=1" class="menu-card card-logout" onclick="return confirm('Do you really want to logout?');">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Logout</span>
         </a>

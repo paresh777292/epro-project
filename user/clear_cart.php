@@ -1,19 +1,23 @@
 <?php
-session_start();
-include("../config.php");
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once __DIR__ . '/../db_connect.php';
 
-// User ID check (Jo cart.php mein use kiya hai wahi yahan hona chahiye)
-$user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 1; 
+$user_id = $_SESSION['user_id'] ?? null;
 
-// Query jo sirf current user ka cart khali karegi
-$query = "DELETE FROM cart WHERE user_id = '$user_id'";
+if ($user_id) {
+    $stmt = $conn->prepare("DELETE FROM cart WHERE user_id = ?");
+    $stmt->bind_param("i", $user_id);
+} else {
+    $stmt = $conn->prepare("DELETE FROM cart WHERE user_id IS NULL");
+}
 
-if(mysqli_query($conn, $query)){
-    // Clear hone ke baad wapas cart.php par bhej dein
+if ($stmt && $stmt->execute()) {
+    $stmt->close();
     header("Location: cart.php?message=success");
     exit();
 } else {
-    // Agar koi error aata hai toh display karein
     echo "Error clearing cart: " . mysqli_error($conn);
 }
 ?>

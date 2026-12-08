@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Redirect to login if not authenticated
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /EPRO/user/login.php?redirect=invoice");
+    header("Location: login.php?redirect=invoice");
     exit;
 }
 
@@ -20,15 +20,22 @@ $user_id = $_SESSION['user_id'];
 $order_id = isset($_GET['order_id']) ? intval($_GET['order_id']) : 0;
 
 if (!$order_id) {
-    header("Location: /EPRO/user/my_orders.php");
+    header("Location: my_orders.php");
     exit;
 }
+
+$has_phone_col = false;
+$col_res = mysqli_query($conn, "SHOW COLUMNS FROM users LIKE 'phone'");
+if ($col_res && mysqli_num_rows($col_res) > 0) {
+    $has_phone_col = true;
+}
+$phone_select = $has_phone_col ? "u.phone" : "'' AS phone";
 
 // Fetch order details with user verification (SECURE - prepared statement)
 $order_stmt = $conn->prepare(
     "SELECT o.id, o.user_id, o.order_date, o.total_amount, o.subtotal, o.discount_amount, 
             o.tax_amount, o.coupon_code, o.payment_status, o.order_status, o.delivery_address, 
-            o.utr_number, o.payment_method, u.name, u.email, u.phone
+            o.utr_number, o.payment_method, u.name, u.email, {$phone_select}
      FROM orders o 
      JOIN users u ON o.user_id = u.id 
      WHERE o.id = ? AND o.user_id = ?"
@@ -455,7 +462,7 @@ $total_amount = floatval($order['total_amount']);
         <!-- Controls -->
         <div class="controls no-print">
             <div>
-                <a href="/EPRO/user/my_orders.php" class="btn btn-secondary">
+                <a href="my_orders.php" class="btn btn-secondary">
                     <i class="fas fa-arrow-left"></i> Back to Orders
                 </a>
             </div>

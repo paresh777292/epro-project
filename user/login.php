@@ -9,6 +9,18 @@ if (file_exists('../db_connect.php')) {
 
 $error = "";
 
+$redirect_map = [
+    'products'  => 'products.php',
+    'my_orders' => 'my_orders.php',
+    'invoice'   => 'my_orders.php',
+    'payment'   => 'payment.php',
+    'wishlist'  => 'wishlist.php',
+    'cart'      => 'cart.php',
+    'profile'   => 'profile.php'
+];
+$redirect_key = trim($_GET['redirect'] ?? $_POST['redirect'] ?? '');
+$redirect_target = $redirect_map[$redirect_key] ?? 'products.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
@@ -34,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
                         $_SESSION['user_id'] = $user['id'];
                         $_SESSION['user_name'] = $user['name'];
                         $_SESSION['user_email'] = $user['email'];
-                        header("Location: products.php");
+                        header("Location: " . $redirect_target);
                         exit();
                     } else {
                         $error = "wrong Password!";
@@ -116,7 +128,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     <h2>User Login</h2>
     <?php if ($error): ?><div class="error"><?php echo $error; ?></div><?php endif; ?>
 
-    <form method="POST" action="login.php">
+    <form method="POST" action="login.php<?php echo $redirect_key !== '' ? '?redirect=' . urlencode($redirect_key) : ''; ?>">
+        <input type="hidden" name="redirect" value="<?php echo htmlspecialchars($redirect_key); ?>">
         <div class="input-group">
             <label>Email Address</label>
             <input type="email" name="email" placeholder="abc@gmail.com" required>

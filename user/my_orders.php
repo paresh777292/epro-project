@@ -10,11 +10,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // Redirect to login if not authenticated
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /EPRO/user/login.php?redirect=my_orders");
+    header("Location: login.php?redirect=my_orders");
     exit;
 }
 
 require_once __DIR__ . '/../db_connect.php';
+$epro_base = epro_base_url();
 
 $user_id = $_SESSION['user_id'];
 $user_name = $_SESSION['user_name'] ?? '';
@@ -473,7 +474,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
                 <i class="fas fa-inbox"></i>
                 <h2>No Orders Yet</h2>
                 <p>You haven't placed any orders yet. Start shopping to see your orders here!</p>
-                <a href="/EPRO/user/products.php">
+                <a href="products.php">
                     <i class="fas fa-shopping-bag"></i> Continue Shopping
                 </a>
             </div>
@@ -582,7 +583,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 
                         <!-- Actions -->
                         <div class="actions-section">
-                            <a href="/EPRO/user/invoice.php?order_id=<?php echo intval($order['id']); ?>" class="btn btn-primary">
+                            <a href="invoice.php?order_id=<?php echo intval($order['id']); ?>" class="btn btn-primary">
                                 <i class="fas fa-file-pdf"></i> View Invoice
                             </a>
                             <?php if (strtolower($order['order_status']) !== 'delivered'): ?>
@@ -597,7 +598,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         <?php endif; ?>
     </div>
 
-    <script src="/EPRO/assets/js/toast.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
     <script>
         function trackOrder(orderId) {
             showToast('Tracking details will be sent to your email shortly', 'info');

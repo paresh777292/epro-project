@@ -166,7 +166,7 @@ try {
 
             $stmt = $conn->prepare($insert_query);
             $stmt->bind_param(
-                "issss",
+                "issis",
                 $product_id,
                 $user_name,
                 $email,

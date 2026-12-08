@@ -7,12 +7,14 @@
  * <?php include __DIR__ . '/../includes/cart_drawer.php'; ?>
  */
 
+require_once __DIR__ . '/helpers.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 // Get session user_id or null for guest
 $drawer_user_id = $_SESSION['user_id'] ?? null;
+$drawer_base = epro_base_url();
 ?>
 
 <!-- Cart Drawer HTML Structure -->
@@ -468,6 +470,8 @@ $drawer_user_id = $_SESSION['user_id'] ?? null;
 /**
  * Cart Drawer Manager
  */
+const EPRO_DRAWER_BASE = <?php echo json_encode($drawer_base); ?>;
+
 const CartDrawerManager = {
     drawer: null,
     overlay: null,
@@ -540,7 +544,7 @@ const CartDrawerManager = {
 
         contentDiv.innerHTML = '<div class="cart-loading"><div class="spinner"></div><p>Loading cart...</p></div>';
 
-        fetch('/EPRO/api/cart_handler.php?action=get_cart')
+        fetch(`${EPRO_DRAWER_BASE}/api/cart_handler.php?action=get_cart`)
             .then(response => response.json())
             .then(data => {
                 if (data && data.success && data.items && data.items.length > 0) {
@@ -570,12 +574,12 @@ const CartDrawerManager = {
 
         items.forEach(item => {
             // Dynamic path resolver for images
-            let itemImg = item.image || '';
+            let itemImg = item.image_url || item.image || '';
             if (!itemImg.startsWith('http') && !itemImg.startsWith('/')) {
                 if (itemImg.startsWith('assets/')) {
-                    itemImg = `/EPRO/${itemImg}`;
+                    itemImg = `${EPRO_DRAWER_BASE}/${itemImg}`;
                 } else {
-                    itemImg = `/EPRO/assets/images/${itemImg}`;
+                    itemImg = `${EPRO_DRAWER_BASE}/assets/images/products/${itemImg}`;
                 }
             }
 
@@ -644,7 +648,7 @@ const CartDrawerManager = {
         formData.append('code', couponCode);
         formData.append('subtotal', subtotal);
 
-        fetch('/EPRO/api/apply_coupon.php', {
+        fetch(`${EPRO_DRAWER_BASE}/api/apply_coupon.php`, {
             method: 'POST',
             body: formData
         })
@@ -698,7 +702,7 @@ const CartDrawerManager = {
         formData.append('cart_id', cartId);
         formData.append('change', change);
 
-        fetch('/EPRO/api/cart_handler.php', {
+        fetch(`${EPRO_DRAWER_BASE}/api/cart_handler.php`, {
             method: 'POST',
             body: formData
         })
@@ -720,7 +724,7 @@ const CartDrawerManager = {
         formData.append('action', 'remove_item');
         formData.append('cart_id', cartId);
 
-        fetch('/EPRO/api/cart_handler.php', {
+        fetch(`${EPRO_DRAWER_BASE}/api/cart_handler.php`, {
             method: 'POST',
             body: formData
         })
@@ -742,7 +746,7 @@ const CartDrawerManager = {
         if (this.appliedCoupon) {
             sessionStorage.setItem('applied_coupon', JSON.stringify(this.appliedCoupon));
         }
-        window.location.href = '/EPRO/user/payment.php';
+        window.location.href = `${EPRO_DRAWER_BASE}/user/payment.php`;
     },
 
     escapeHtml(text) {

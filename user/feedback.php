@@ -6,8 +6,13 @@ if(isset($_POST['submit'])){
     $msg = trim($_POST['msg']);
 
     if($name != "" && $msg != ""){
-        mysqli_query($conn,"INSERT INTO feedback (user_name,message) VALUES ('$name','$msg')");
-        echo "<p style='color:green; text-align:center;'>Thank you for your feedback!</p>";
+        $fb_stmt = $conn->prepare("INSERT INTO feedback (user_name, message) VALUES (?, ?)");
+        if ($fb_stmt) {
+            $fb_stmt->bind_param("ss", $name, $msg);
+            $fb_stmt->execute();
+            $fb_stmt->close();
+            echo "<p style='color:green; text-align:center;'>Thank you for your feedback!</p>";
+        }
     }
 }
 

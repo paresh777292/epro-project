@@ -122,8 +122,7 @@ if (isset($conn)) {
                         $subtotal = $row['price'] * $row['quantity'];
                         $total_bill += $subtotal;
                         
-                        $img_file = $row['image'];
-                        $final_img = (strpos($img_file, '/') !== false) ? "../assets/images/" . $img_file : "../assets/images/products/" . $img_file;
+                        $final_img = epro_resolve_image($row['image'] ?? '', 'relative');
                     ?>
                     <tr>
                         <td><?php echo htmlspecialchars($row['name']); ?></td>

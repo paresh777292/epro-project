@@ -77,41 +77,9 @@ if (isset($conn) && $conn) {
  * Automatically searches for product images across all project folders
  */
 function resolveProductImage($img_file) {
-    if (empty($img_file)) {
-        return 'https://placehold.co/300x300/1e293b/38bdf8?text=No+Image';
-    }
-
-    $img_file = trim($img_file);
-
-    // If external URL
-    if (strpos($img_file, 'http://') === 0 || strpos($img_file, 'https://') === 0 || strpos($img_file, '//') === 0) {
-        return $img_file;
-    }
-
-    $clean = ltrim($img_file, '/');
-
-    // List of possible subfolder paths in E-PRO
-    $candidates = [
-        '../assets/images/' . $clean,
-        '../assets/images/products/' . $clean,
-        '../assets/images/product1/' . $clean,
-        '../assets/images/product2/' . $clean,
-        '../assets/images/product3/' . $clean,
-        '../assets/images/product4/' . $clean,
-        '../assets/images/clothing/' . $clean,
-        '../assets/images/fashion/' . $clean,
-        '../' . $clean
-    ];
-
-    foreach ($candidates as $cand) {
-        if (file_exists(__DIR__ . '/' . $cand) && !is_dir(__DIR__ . '/' . $cand)) {
-            return $cand;
-        }
-    }
-
-    // Default fallback path
-    return (strpos($clean, 'assets/') === 0) ? '../' . $clean : '../assets/images/' . $clean;
+    return epro_resolve_image($img_file, 'relative');
 }
+$epro_base = epro_base_url();
 ?>
 
 <!DOCTYPE html>
@@ -123,8 +91,8 @@ function resolveProductImage($img_file) {
     <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="/EPRO/assets/js/toast.js"></script>
-    <script src="/EPRO/assets/js/stars.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/stars.js"></script>
     
     <style>
         * { 
@@ -565,6 +533,10 @@ function resolveProductImage($img_file) {
         <a href="../index.php">Home</a>
         <a href="../index.php#about">About</a>
         <a href="products.php" style="color:#38bdf8; font-weight:600;">Products</a>
+        <a href="wishlist.php">Wishlist</a>
+        <?php if (!empty($user_id)): ?>
+            <a href="my_orders.php">My Orders</a>
+        <?php endif; ?>
         <a href="feedback.php">Feedback</a>
         <a href="javascript:void(0)" class="cart-badge" onclick="if(typeof CartDrawerManager !== 'undefined') CartDrawerManager.open();" title="Open Shopping Cart">
             <i class="fa-solid fa-cart-shopping"></i>
@@ -644,7 +616,11 @@ function resolveProductImage($img_file) {
                         <span class="cat-tag">
                             <i class="fa-solid fa-tag"></i> <?php echo !empty($p['category']) ? htmlspecialchars($p['category']) : 'General'; ?>
                         </span>
-                        <div class="prod-title"><?php echo htmlspecialchars($p['name']); ?></div>
+                        <div class="prod-title">
+                            <a href="product_detail.php?id=<?php echo intval($p['id']); ?>" style="color:inherit; text-decoration:none;">
+                                <?php echo htmlspecialchars($p['name']); ?>
+                            </a>
+                        </div>
                     </div>
                     <div>
                         <div class="prod-price-wrapper">
@@ -671,6 +647,8 @@ function resolveProductImage($img_file) {
 </div>
 
 <script>
+const EPRO_BASE = <?php echo json_encode($epro_base); ?>;
+
 /**
  * Add Product to Cart via AJAX
  */
@@ -684,7 +662,7 @@ function addToCartAjax(productId, btn) {
     formData.append('product_id', productId);
     formData.append('quantity', 1);
 
-    fetch('/EPRO/api/cart_handler.php', {
+    fetch(`${EPRO_BASE}/api/cart_handler.php`, {
         method: 'POST',
         body: formData
     })
@@ -721,7 +699,7 @@ function addToCartAjax(productId, btn) {
  * Update cart count badge
  */
 function updateCartCount() {
-    fetch('/EPRO/api/cart_handler.php?action=get_cart')
+    fetch(`${EPRO_BASE}/api/cart_handler.php?action=get_cart`)
         .then(response => response.json())
         .then(data => {
             if (data && data.success && data.items) {
@@ -748,7 +726,7 @@ function toggleHeart(btn, productId) {
     formData.append('action', action);
     formData.append('product_id', productId);
 
-    fetch('/EPRO/api/wishlist_handler.php', {
+    fetch(`${EPRO_BASE}/api/wishlist_handler.php`, {
         method: 'POST',
         body: formData
     })
@@ -803,7 +781,7 @@ function initLiveSearch() {
 function performSearch(query) {
     const dropdown = document.getElementById('searchResultsDropdown');
 
-    fetch(`/EPRO/api/search_suggest.php?q=${encodeURIComponent(query)}&limit=8`)
+    fetch(`${EPRO_BASE}/api/search_suggest.php?q=${encodeURIComponent(query)}&limit=8`)
         .then(response => response.json())
         .then(data => {
             let results = [];
@@ -832,12 +810,12 @@ function showDropdown(results, query) {
 
     let html = '';
     results.forEach(product => {
-        let img = product.image || '';
+        let img = product.image_url || product.image || '';
         if (!img.startsWith('http') && !img.startsWith('/')) {
             if (img.startsWith('assets/')) {
-                img = `/EPRO/${img}`;
+                img = `${EPRO_BASE}/${img}`;
             } else {
-                img = `/EPRO/assets/images/${img}`;
+                img = `${EPRO_BASE}/assets/images/products/${img}`;
             }
         }
         
@@ -873,6 +851,8 @@ function goToProduct(productId) {
         setTimeout(() => {
             target.style.boxShadow = '';
         }, 2000);
+    } else {
+        window.location.href = `product_detail.php?id=${productId}`;
     }
 }
 

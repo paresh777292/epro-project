@@ -120,6 +120,7 @@ try {
                 $item_total = $row['price'] * $row['quantity'];
                 $subtotal += $item_total;
                 $row['item_total'] = $item_total;
+                $row['image_url'] = epro_resolve_image($row['image'] ?? '', 'url');
                 $items[] = $row;
             }
 

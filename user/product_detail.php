@@ -23,8 +23,9 @@ if ($product_id <= 0) {
 
 // Fetch product details using prepared statement
 $product_stmt = $conn->prepare(
-    "SELECT id, name, price, mrp, image, category, description FROM products WHERE id = ?"
+    "SELECT * FROM products WHERE id = ?"
 );
+$epro_base = epro_base_url();
 $product_stmt->bind_param("i", $product_id);
 $product_stmt->execute();
 $product_result = $product_stmt->get_result();
@@ -67,8 +68,8 @@ if (!empty($user_name)) {
     <title><?php echo htmlspecialchars($product['name']); ?> | E-PRO</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="/EPRO/assets/js/toast.js"></script>
-    <script src="/EPRO/assets/js/stars.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/stars.js"></script>
     <style>
         * {
             margin: 0;
@@ -495,6 +496,10 @@ if (!empty($user_name)) {
         <div class="nav-links">
             <a href="../index.php">Home</a>
             <a href="products.php">Products</a>
+            <a href="wishlist.php">Wishlist</a>
+            <?php if (!empty($user_id)): ?>
+                <a href="my_orders.php">My Orders</a>
+            <?php endif; ?>
             <a href="feedback.php">Feedback</a>
             <a href="javascript:void(0)" onclick="CartDrawerManager.open()" style="cursor: pointer;">
                 <i class="fa-solid fa-cart-shopping"></i> Cart
@@ -513,10 +518,10 @@ if (!empty($user_name)) {
         <div class="product-section">
             <div class="product-image-wrapper">
                 <img 
-                    src="/EPRO/assets/images/products/<?php echo htmlspecialchars($product['image']); ?>" 
+                    src="<?php echo htmlspecialchars(epro_resolve_image($product['image'] ?? '', 'relative')); ?>" 
                     alt="<?php echo htmlspecialchars($product['name']); ?>"
                     class="product-image"
-                    onerror="this.src='/EPRO/assets/images/placeholder.png'"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e293b/38bdf8?text=Product'"
                 >
             </div>
 
@@ -607,6 +612,7 @@ if (!empty($user_name)) {
 
     <!-- Scripts -->
     <script>
+        const EPRO_BASE = <?php echo json_encode($epro_base); ?>;
         let currentQuantity = 1;
         let selectedRating = 0;
 
@@ -628,7 +634,7 @@ if (!empty($user_name)) {
             formData.append('product_id', productId);
             formData.append('quantity', currentQuantity);
 
-            fetch('/EPRO/api/cart_handler.php', {
+            fetch(`${EPRO_BASE}/api/cart_handler.php`, {
                 method: 'POST',
                 body: formData
             })
@@ -656,7 +662,7 @@ if (!empty($user_name)) {
         });
 
         function loadProductRating() {
-            fetch(`/EPRO/api/product_reviews.php?action=get_average_rating&product_id=<?php echo $product_id; ?>`)
+            fetch(`${EPRO_BASE}/api/product_reviews.php?action=get_average_rating&product_id=<?php echo $product_id; ?>`)
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
@@ -677,7 +683,7 @@ if (!empty($user_name)) {
         }
 
         function loadRatingDistribution() {
-            fetch(`/EPRO/api/product_reviews.php?action=get_rating_distribution&product_id=<?php echo $product_id; ?>`)
+            fetch(`${EPRO_BASE}/api/product_reviews.php?action=get_rating_distribution&product_id=<?php echo $product_id; ?>`)
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
@@ -705,7 +711,7 @@ if (!empty($user_name)) {
         }
 
         function loadReviews() {
-            fetch(`/EPRO/api/product_reviews.php?action=get_reviews&product_id=<?php echo $product_id; ?>&limit=10`)
+            fetch(`${EPRO_BASE}/api/product_reviews.php?action=get_reviews&product_id=<?php echo $product_id; ?>&limit=10`)
                 .then(r => r.json())
                 .then(data => {
                     if (data.success && data.data.length > 0) {
@@ -754,7 +760,7 @@ if (!empty($user_name)) {
             formData.append('rating', selectedRating);
             formData.append('review_text', document.getElementById('reviewText').value);
 
-            fetch('/EPRO/api/product_reviews.php', {
+            fetch(`${EPRO_BASE}/api/product_reviews.php`, {
                 method: 'POST',
                 body: formData
             })

@@ -12,6 +12,7 @@ require_once __DIR__ . '/../db_connect.php';
 
 $user_id = $_SESSION['user_id'] ?? null;
 $user_ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+$epro_base = epro_base_url();
 
 // Fetch wishlist items
 $wishlist_items = [];
@@ -48,7 +49,7 @@ $stmt->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Wishlist - E-PRO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/EPRO/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/style.css">
     <style>
         * {
             margin: 0;
@@ -348,7 +349,7 @@ $stmt->close();
                 </div>
                 <h2>Your wishlist is empty</h2>
                 <p>Start adding your favorite products to your wishlist and they'll appear here!</p>
-                <a href="/EPRO/user/products.php" class="btn-continue-shopping">
+                <a href="products.php" class="btn-continue-shopping">
                     <i class="fas fa-shopping-bag"></i> Continue Shopping
                 </a>
             </div>
@@ -359,10 +360,10 @@ $stmt->close();
                     <div class="wishlist-card" data-product-id="<?php echo $item['id']; ?>">
                         <div class="card-image-container">
                             <img 
-                                src="/EPRO/assets/images/products/<?php echo htmlspecialchars($item['image']); ?>" 
+                                src="<?php echo htmlspecialchars(epro_resolve_image($item['image'] ?? '', 'relative')); ?>" 
                                 alt="<?php echo htmlspecialchars($item['name']); ?>"
                                 class="card-image"
-                                onerror="this.src='/EPRO/assets/images/placeholder.png'"
+                                onerror="this.onerror=null; this.src='https://placehold.co/300x300/1e293b/38bdf8?text=Product'"
                             >
                             <button class="remove-from-wishlist-btn" title="Remove from wishlist" 
                                 data-product-id="<?php echo $item['id']; ?>">
@@ -371,7 +372,11 @@ $stmt->close();
                         </div>
                         <div class="card-content">
                             <span class="card-category"><?php echo htmlspecialchars($item['category']); ?></span>
-                            <h3 class="card-title"><?php echo htmlspecialchars($item['name']); ?></h3>
+                            <h3 class="card-title">
+                                <a href="product_detail.php?id=<?php echo intval($item['id']); ?>" style="color:inherit; text-decoration:none;">
+                                    <?php echo htmlspecialchars($item['name']); ?>
+                                </a>
+                            </h3>
                             <div class="card-price">₹<?php echo number_format($item['price'], 2); ?></div>
                             <div class="card-actions">
                                 <button class="btn-move-to-cart" data-product-id="<?php echo $item['id']; ?>">
@@ -386,9 +391,10 @@ $stmt->close();
     </div>
 
     <!-- Include Toast Notification System -->
-    <script src="/EPRO/assets/js/toast.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
 
     <script>
+        const EPRO_BASE = <?php echo json_encode($epro_base); ?>;
         /**
          * Wishlist Page Manager
          */
@@ -416,7 +422,7 @@ $stmt->close();
                 formData.append('action', 'move_to_cart');
                 formData.append('product_id', productId);
 
-                fetch('/EPRO/api/wishlist_handler.php', {
+                fetch(`${EPRO_BASE}/api/wishlist_handler.php`, {
                     method: 'POST',
                     body: formData
                 })
@@ -459,7 +465,7 @@ $stmt->close();
                 formData.append('action', 'remove_from_wishlist');
                 formData.append('product_id', productId);
 
-                fetch('/EPRO/api/wishlist_handler.php', {
+                fetch(`${EPRO_BASE}/api/wishlist_handler.php`, {
                     method: 'POST',
                     body: formData
                 })

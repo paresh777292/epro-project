@@ -66,11 +66,14 @@ $result = mysqli_stmt_get_result($stmt);
 $products = [];
 while ($row = mysqli_fetch_assoc($result)) {
     $products[] = [
-        'id'       => (int)$row['id'],
-        'name'     => $row['name'] ?? 'Unnamed Product',
-        'price'    => (float)$row['price'],
-        'category' => $row['category'] ?? '',
-        'image'    => $row['image'] ?? 'assets/images/placeholder.jpg'
+        'id'        => (int)$row['id'],
+        'name'      => $row['name'] ?? 'Unnamed Product',
+        'price'     => (float)$row['price'],
+        'category'  => $row['category'] ?? '',
+        'image'     => $row['image'] ?? '',
+        'image_url' => function_exists('epro_resolve_image')
+            ? epro_resolve_image($row['image'] ?? '', 'url')
+            : ($row['image'] ?? '')
     ];
 }
 

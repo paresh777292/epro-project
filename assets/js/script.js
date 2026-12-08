@@ -131,11 +131,11 @@ function toggleHeart(btn, productId) {
 
     // 4. Dynamic Path Detection (Root vs Subfolder)
     const isInsideUserFolder = window.location.pathname.includes("/user/");
-    const targetUrl = isInsideUserFolder ? "../like_dislike.php" : "like_dislike.php";
+    const targetUrl = isInsideUserFolder ? "../api/wishlist_handler.php" : "api/wishlist_handler.php";
 
     const formData = new FormData();
     formData.append("product_id", productId);
-    formData.append("action", "like");
+    formData.append("action", "toggle_wishlist");
 
     // 5. Background AJAX Call
     fetch(targetUrl, {
@@ -144,7 +144,7 @@ function toggleHeart(btn, productId) {
     })
     .then((response) => response.json())
     .then((data) => {
-        if (data.status !== "success") {
+        if (!data.success && data.status !== "success") {
             // Revert state if backend error occurs
             btn.classList.toggle("active");
             if (icon) {

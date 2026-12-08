@@ -84,7 +84,7 @@ try {
             // Calculate subtotal and tax (if applicable - example: 0% tax for now)
             $tax_amount = 0;
             $insert_order->bind_param(
-                "iddddsds",
+                "idddsds",
                 $user_id,
                 $total_amount,
                 $subtotal,

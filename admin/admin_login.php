@@ -3,6 +3,13 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
+// Handle admin logout before redirecting logged-in admin back to dashboard
+if (isset($_GET['logout'])) {
+    unset($_SESSION['admin']);
+    header("Location: admin_login.php");
+    exit();
+}
+
 // 1. Agar Admin pehle se login hai toh Dashboard bhejo
 if (isset($_SESSION['admin'])) {
     header("Location: dashboard.php");

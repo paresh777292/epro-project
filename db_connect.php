@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/helpers.php';
+
 // Check karein ki Cloud (Render) ke Environment Variables available hain ya nahi
 $cloud_host = getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? ($_SERVER['DB_HOST'] ?? null));
 

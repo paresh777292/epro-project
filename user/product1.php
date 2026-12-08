@@ -325,10 +325,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
         }
 
         // AJAX Request to Backend
-        const targetUrl = window.location.pathname.includes('/user/') ? '../like_dislike.php' : 'like_dislike.php';
+        const targetUrl = '../api/wishlist_handler.php';
         const formData = new FormData();
         formData.append('product_id', productId);
-        formData.append('action', 'like');
+        formData.append('action', 'toggle_wishlist');
 
         fetch(targetUrl, {
             method: 'POST',

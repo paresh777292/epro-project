@@ -356,6 +356,10 @@ if (isset($conn) && $conn) {
         <a href="index.php" style="color:#38bdf8;">Home</a>
         <a href="#about">About</a>
         <a href="user/products.php">Products</a>
+        <a href="user/wishlist.php">Wishlist</a>
+        <?php if (!empty($user_id)): ?>
+            <a href="user/my_orders.php">My Orders</a>
+        <?php endif; ?>
         <a href="user/feedback.php">Feedback</a>
         <a href="user/cart.php" class="cart-badge">
             <i class="fa-solid fa-cart-shopping"></i>
@@ -474,7 +478,7 @@ if (isset($conn) && $conn) {
         </p>
     </div>
 </div>
-<script src="../assets/js/script.js"></script>
+<script src="assets/js/script.js"></script>
 <!-- index.php ke liye: <script src="assets/js/script.js"></script> -->
 
 </body>
