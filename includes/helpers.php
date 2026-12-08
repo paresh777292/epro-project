@@ -151,10 +151,28 @@ if (!function_exists('epro_ensure_column')) {
     }
 }
 
+if (!function_exists('epro_ensure_table')) {
+    /**
+     * Create a table if missing; if FK constraints fail on legacy column types, retry without FKs.
+     */
+    function epro_ensure_table($conn, $sql_with_fk) {
+        try {
+            mysqli_query($conn, $sql_with_fk);
+        } catch (\Throwable $e) {
+            $stripped = preg_replace('/,\s*CONSTRAINT\s+[^\r\n,]+(?:REFERENCES[^\r\n,]+)?/i', '', $sql_with_fk);
+            if ($stripped && $stripped !== $sql_with_fk) {
+                mysqli_query($conn, $stripped);
+            } else {
+                throw $e;
+            }
+        }
+    }
+}
+
 if (!function_exists('epro_bootstrap_database')) {
     /**
-     * Auto-apply missing schema columns, OTP table, and section catalog seed once per database
-     * so cloud deployments (e.g. Render + Aiven MySQL) stay in sync without manual SQL imports.
+     * Auto-apply missing core tables, columns, OTP schema, and section catalog seed once per database
+     * so cloud deployments (e.g. Render + Aiven MySQL) work even on a fresh or rebuilt database.
      */
     function epro_bootstrap_database($conn) {
         static $bootstrapped = false;
@@ -163,7 +181,7 @@ if (!function_exists('epro_bootstrap_database')) {
         }
         $bootstrapped = true;
 
-        $migration_key = 'catalog_otp_2026_12_v1';
+        $migration_key = 'full_schema_sync_2026_12_v2';
 
         try {
             mysqli_query($conn, "CREATE TABLE IF NOT EXISTS epro_migrations (
@@ -177,45 +195,210 @@ if (!function_exists('epro_bootstrap_database')) {
                 return;
             }
 
-            $u_tbl = mysqli_query($conn, "SHOW TABLES LIKE 'users'");
-            if ($u_tbl && mysqli_num_rows($u_tbl) > 0) {
-                epro_ensure_column($conn, 'users', 'phone', 'VARCHAR(15) DEFAULT NULL');
-                epro_ensure_column($conn, 'users', 'is_verified', 'TINYINT(1) NOT NULL DEFAULT 0');
+            $tables = [
+                'users' => "CREATE TABLE IF NOT EXISTS users (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    email VARCHAR(100) NOT NULL,
+                    phone VARCHAR(15) DEFAULT NULL,
+                    is_verified TINYINT(1) NOT NULL DEFAULT 0,
+                    password VARCHAR(255) NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    UNIQUE KEY uniq_users_email (email)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'admin' => "CREATE TABLE IF NOT EXISTS admin (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    username VARCHAR(50) NOT NULL,
+                    password VARCHAR(255) NOT NULL,
+                    PRIMARY KEY (id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'products' => "CREATE TABLE IF NOT EXISTS products (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    name VARCHAR(150) NOT NULL,
+                    price DECIMAL(10,2) NOT NULL,
+                    mrp DECIMAL(10,2) DEFAULT NULL,
+                    image VARCHAR(255) DEFAULT NULL,
+                    category VARCHAR(50) DEFAULT 'General',
+                    is_special INT(1) DEFAULT 0,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'feedback' => "CREATE TABLE IF NOT EXISTS feedback (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    user_name VARCHAR(100) DEFAULT NULL,
+                    message TEXT DEFAULT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'cart' => "CREATE TABLE IF NOT EXISTS cart (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    user_id INT(11) DEFAULT NULL,
+                    product_id INT(11) DEFAULT NULL,
+                    quantity INT(11) DEFAULT 1,
+                    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    KEY user_id (user_id),
+                    KEY product_id (product_id),
+                    CONSTRAINT cart_ibfk_1 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                    CONSTRAINT cart_ibfk_2 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'orders' => "CREATE TABLE IF NOT EXISTS orders (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    user_id INT(11) DEFAULT NULL,
+                    total_amount DECIMAL(10,2) DEFAULT NULL,
+                    subtotal DECIMAL(10,2) DEFAULT 0,
+                    payment_status VARCHAR(50) DEFAULT 'Pending',
+                    coupon_code VARCHAR(50) DEFAULT NULL,
+                    discount_amount DECIMAL(10,2) DEFAULT 0,
+                    tax_amount DECIMAL(10,2) DEFAULT 0,
+                    utr_number VARCHAR(50) DEFAULT NULL,
+                    payment_method VARCHAR(50) DEFAULT 'UPI',
+                    order_status VARCHAR(50) DEFAULT 'pending',
+                    delivery_address TEXT DEFAULT NULL,
+                    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    KEY user_id (user_id),
+                    CONSTRAINT orders_ibfk_1 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'order_items' => "CREATE TABLE IF NOT EXISTS order_items (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    order_id INT(11) NOT NULL,
+                    product_id INT(11) NOT NULL,
+                    product_name VARCHAR(150) NOT NULL,
+                    product_price DECIMAL(10,2) NOT NULL,
+                    quantity INT(11) NOT NULL,
+                    subtotal DECIMAL(10,2) NOT NULL,
+                    PRIMARY KEY (id),
+                    KEY order_id (order_id),
+                    KEY product_id (product_id),
+                    CONSTRAINT order_items_ibfk_1 FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE,
+                    CONSTRAINT order_items_ibfk_2 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'product_reactions' => "CREATE TABLE IF NOT EXISTS product_reactions (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    product_id INT(11) NOT NULL,
+                    user_id INT(11) DEFAULT NULL,
+                    user_ip VARCHAR(45) DEFAULT NULL,
+                    reaction_type ENUM('like', 'wishlist') DEFAULT 'wishlist',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    UNIQUE KEY unique_reaction (product_id, user_id, user_ip),
+                    KEY product_id (product_id),
+                    KEY user_id (user_id),
+                    CONSTRAINT reactions_ibfk_1 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE,
+                    CONSTRAINT reactions_ibfk_2 FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'product_reviews' => "CREATE TABLE IF NOT EXISTS product_reviews (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    product_id INT(11) NOT NULL,
+                    user_name VARCHAR(100) NOT NULL,
+                    email VARCHAR(100) DEFAULT NULL,
+                    rating INT(1) NOT NULL,
+                    review_text TEXT DEFAULT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    KEY product_id (product_id),
+                    CONSTRAINT reviews_ibfk_1 FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'coupons' => "CREATE TABLE IF NOT EXISTS coupons (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    code VARCHAR(50) NOT NULL,
+                    discount_type ENUM('percent', 'fixed') NOT NULL,
+                    discount_value DECIMAL(10,2) NOT NULL,
+                    min_order DECIMAL(10,2) DEFAULT 0,
+                    max_discount DECIMAL(10,2) DEFAULT NULL,
+                    usage_limit INT(11) DEFAULT NULL,
+                    usage_count INT(11) DEFAULT 0,
+                    expiry_date DATETIME NOT NULL,
+                    status ENUM('active', 'inactive') DEFAULT 'active',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    UNIQUE KEY code_unique (code),
+                    INDEX status_idx (status),
+                    INDEX expiry_idx (expiry_date)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+                'email_otps' => "CREATE TABLE IF NOT EXISTS email_otps (
+                    id INT(11) NOT NULL AUTO_INCREMENT,
+                    email VARCHAR(100) NOT NULL,
+                    otp_hash VARCHAR(255) NOT NULL,
+                    purpose ENUM('signup', 'login') NOT NULL,
+                    attempts INT(11) DEFAULT 0,
+                    is_used TINYINT(1) DEFAULT 0,
+                    expires_at DATETIME NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (id),
+                    INDEX idx_email_purpose (email, purpose)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+            ];
+
+            foreach ($tables as $ddl) {
+                epro_ensure_table($conn, $ddl);
             }
 
-            mysqli_query($conn, "CREATE TABLE IF NOT EXISTS email_otps (
-                id INT(11) NOT NULL AUTO_INCREMENT,
-                email VARCHAR(100) NOT NULL,
-                otp_hash VARCHAR(255) NOT NULL,
-                purpose ENUM('signup', 'login') NOT NULL,
-                attempts INT(11) DEFAULT 0,
-                is_used TINYINT(1) DEFAULT 0,
-                expires_at DATETIME NOT NULL,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                PRIMARY KEY (id),
-                INDEX idx_email_purpose (email, purpose)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            $column_map = [
+                'users' => [
+                    'phone' => 'VARCHAR(15) DEFAULT NULL',
+                    'is_verified' => 'TINYINT(1) NOT NULL DEFAULT 0',
+                ],
+                'products' => [
+                    'mrp' => 'DECIMAL(10,2) DEFAULT NULL',
+                    'category' => "VARCHAR(50) DEFAULT 'General'",
+                    'is_special' => 'INT(1) DEFAULT 0',
+                ],
+                'orders' => [
+                    'subtotal' => 'DECIMAL(10,2) DEFAULT 0',
+                    'coupon_code' => 'VARCHAR(50) DEFAULT NULL',
+                    'discount_amount' => 'DECIMAL(10,2) DEFAULT 0',
+                    'tax_amount' => 'DECIMAL(10,2) DEFAULT 0',
+                    'utr_number' => 'VARCHAR(50) DEFAULT NULL',
+                    'payment_method' => "VARCHAR(50) DEFAULT 'UPI'",
+                    'order_status' => "VARCHAR(50) DEFAULT 'pending'",
+                    'delivery_address' => 'TEXT DEFAULT NULL',
+                ],
+            ];
 
-            $p_tbl = mysqli_query($conn, "SHOW TABLES LIKE 'products'");
-            if ($p_tbl && mysqli_num_rows($p_tbl) > 0) {
-                epro_ensure_column($conn, 'products', 'mrp', 'DECIMAL(10,2) DEFAULT NULL');
-                epro_ensure_column($conn, 'products', 'category', "VARCHAR(50) DEFAULT 'General'");
-                epro_ensure_column($conn, 'products', 'is_special', 'INT(1) DEFAULT 0');
-
-                $seed_path = dirname(__DIR__) . '/database/seed_products.sql';
-                if (is_file($seed_path)) {
-                    $seed_sql = file_get_contents($seed_path);
-                    if ($seed_sql && mysqli_multi_query($conn, $seed_sql)) {
-                        do {
-                            if ($r = mysqli_store_result($conn)) {
-                                mysqli_free_result($r);
-                            }
-                        } while (mysqli_more_results($conn) && mysqli_next_result($conn));
-                    }
+            foreach ($column_map as $tbl => $cols) {
+                foreach ($cols as $col => $def) {
+                    epro_ensure_column($conn, $tbl, $col, $def);
                 }
             }
 
-            mysqli_query($conn, "INSERT IGNORE INTO epro_migrations (migration_key) VALUES ('{$migration_key}')");
+            $adm_res = mysqli_query($conn, "SELECT 1 FROM admin LIMIT 1");
+            if ($adm_res && mysqli_num_rows($adm_res) === 0) {
+                $default_admin_hash = password_hash('admin123', PASSWORD_DEFAULT);
+                $adm_stmt = $conn->prepare("INSERT INTO admin (username, password) VALUES ('admin', ?)");
+                if ($adm_stmt) {
+                    $adm_stmt->bind_param('s', $default_admin_hash);
+                    $adm_stmt->execute();
+                    $adm_stmt->close();
+                }
+            }
+
+            $seed_path = dirname(__DIR__) . '/database/seed_products.sql';
+            if (is_file($seed_path)) {
+                $seed_sql = file_get_contents($seed_path);
+                if ($seed_sql && mysqli_multi_query($conn, $seed_sql)) {
+                    do {
+                        if ($r = mysqli_store_result($conn)) {
+                            mysqli_free_result($r);
+                        }
+                    } while (mysqli_more_results($conn) && mysqli_next_result($conn));
+                }
+            }
+
+            $all_ready = true;
+            foreach (array_keys($tables) as $tbl_name) {
+                $t_chk = mysqli_query($conn, "SHOW TABLES LIKE '" . mysqli_real_escape_string($conn, $tbl_name) . "'");
+                if (!$t_chk || mysqli_num_rows($t_chk) === 0) {
+                    $all_ready = false;
+                    break;
+                }
+            }
+
+            if ($all_ready) {
+                mysqli_query($conn, "INSERT IGNORE INTO epro_migrations (migration_key) VALUES ('{$migration_key}')");
+            }
         } catch (\Throwable $e) {
             error_log('E-PRO DB bootstrap warning: ' . $e->getMessage());
         }
