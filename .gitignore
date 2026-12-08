@@ -1,2 +1,3 @@
 .agents/
 skills-lock.json
+includes/mail_secrets.php

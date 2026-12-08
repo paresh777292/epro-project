@@ -51,179 +51,132 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product 4 - Epro Store</title>
+    <title>Top Rated Apparel - E-PRO Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 50px 20px;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 40px;
-            color: #333;
-        }
-
-        /* --- FLEXBOX CONTAINER: Isse images side-by-side aayengi --- */
-        .container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap; /* Screen choti hone par boxes niche aayenge */
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .product-box {
-            width: 280px; /* Width thodi kam ki hai taaki 4 side mein aa sakein */
-            padding: 20px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-box:hover {
-            transform: translateY(-10px);
-        }
-
-        .product-box h2 {
-            color: #007bff;
-            margin-bottom: 10px;
-            font-size: 20px;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 200px;
-            object-fit: contain; /* Image stretch nahi hogi */
-            border-radius: 12px;
-            margin-bottom: 15px;
-            background: #fbfbfb;
-        }
-
-        .price {
-            font-size: 22px;
-            color: #28a745;
-            margin: 10px 0;
-            font-weight: bold;
-        }
-
-        .rating {
-            color: gold;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #0056b3;
-        }
+        .product-box h2 { font-size: 20px; color: #f8fafc; margin-bottom: 4px; }
+        .rating-label { font-size: 13px; color: #fbbf24; margin-bottom: 12px; font-weight: 600; }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
-<h1>Our Top Rated Products ⭐</h1>
+<nav class="glass-navbar">
+    <div class="epro-nav-brand-group">
+        <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i> All
+        </button>
+        <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    </div>
+    <div class="glass-nav-links">
+        <a href="../index.php">Home</a>
+        <a href="products.php">All Products</a>
+        <a href="product1.php">Collection 1</a>
+        <a href="product2.php">Collection 2</a>
+        <a href="product3.php">Collection 3</a>
+        <a href="product4.php" class="active">Collection 4</a>
+        <a href="wishlist.php">Wishlist</a>
+        <a href="cart.php">Cart</a>
+    </div>
+</nav>
 
-<div class="container">
+<div class="glass-shell">
+    <h1 class="glass-title">Our Top Rated Apparel</h1>
+    <p class="glass-subtitle">Customer-favorite hoodies, tees & everyday essentials</p>
+
+    <div class="glass-grid">
 
     <!-- Product 1: Blue Hoodie -->
-    <div class="product-box">
+    <div class="glass-product-card product-box">
         <div>
-            <h2>Blue Hoodie ⭐</h2>
-            <p><b>Top Rated by Customers</b></p>
-            <div class="rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
-            <img src="../assets/images/product4/product4.png" alt="Blue Hoodie" class="product-img" onerror="this.src='https://placehold.co/200x200?text=Blue+Hoodie';">
+            <span class="glass-badge">Clothing</span>
+            <h2>Blue Hoodie</h2>
+            <div class="rating-label"><i class="fa-solid fa-star"></i> 4.9 / 5 Top Rated</div>
+            <div class="glass-img-stage">
+                <img src="../assets/images/product4/product4.png" alt="Blue Hoodie" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Blue+Hoodie';">
+            </div>
         </div>
         <div>
-            <div class="price">₹1499</div>
+            <div class="glass-price">₹1499</div>
             <form method="POST" action="">
                 <input type="hidden" name="product_name" value="Blue Hoodie">
                 <input type="hidden" name="product_price" value="1499">
                 <input type="hidden" name="product_category" value="Clothing">
                 <input type="hidden" name="product_image" value="product4/product4.png">
-                <button type="submit" name="add_to_cart">Add to Cart</button>
+                <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
             </form>
         </div>
     </div>
 
     <!-- Product 2: Red Hoodie -->
-    <div class="product-box">
+    <div class="glass-product-card product-box">
         <div>
-            <h2>Red Hoodie ⭐</h2>
-            <p><b>Top Rated by Customers</b></p>
-            <div class="rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
-            <img src="../assets/images/product4/red.png" alt="Red Hoodie" class="product-img" onerror="this.src='https://placehold.co/200x200?text=Red+Hoodie';">
+            <span class="glass-badge">Clothing</span>
+            <h2>Red Hoodie</h2>
+            <div class="rating-label"><i class="fa-solid fa-star"></i> 4.9 / 5 Top Rated</div>
+            <div class="glass-img-stage">
+                <img src="../assets/images/product4/red.png" alt="Red Hoodie" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Red+Hoodie';">
+            </div>
         </div>
         <div>
-            <div class="price">₹599</div>
+            <div class="glass-price">₹599</div>
             <form method="POST" action="">
                 <input type="hidden" name="product_name" value="Red Hoodie">
                 <input type="hidden" name="product_price" value="599">
                 <input type="hidden" name="product_category" value="Clothing">
                 <input type="hidden" name="product_image" value="product4/red.png">
-                <button type="submit" name="add_to_cart">Add to Cart</button>
+                <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
             </form>
         </div>
     </div>
 
     <!-- Product 3: Grey T-Shirt -->
-    <div class="product-box">
+    <div class="glass-product-card product-box">
         <div>
-            <h2>Grey T-Shirt ⭐</h2>
-            <p><b>Top Rated by Customers</b></p>
-            <div class="rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
-            <img src="../assets/images/product4/grey.png" alt="Grey T-Shirt" class="product-img" onerror="this.src='https://placehold.co/200x200?text=Grey+T-Shirt';">
+            <span class="glass-badge">Clothing</span>
+            <h2>Grey T-Shirt</h2>
+            <div class="rating-label"><i class="fa-solid fa-star"></i> 4.9 / 5 Top Rated</div>
+            <div class="glass-img-stage">
+                <img src="../assets/images/product4/grey.png" alt="Grey T-Shirt" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Grey+T-Shirt';">
+            </div>
         </div>
         <div>
-            <div class="price">₹899</div>
+            <div class="glass-price">₹899</div>
             <form method="POST" action="">
                 <input type="hidden" name="product_name" value="Grey T-Shirt">
                 <input type="hidden" name="product_price" value="899">
                 <input type="hidden" name="product_category" value="Clothing">
                 <input type="hidden" name="product_image" value="product4/grey.png">
-                <button type="submit" name="add_to_cart">Add to Cart</button>
+                <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
             </form>
         </div>
     </div>
 
     <!-- Product 4: White Shirt -->
-    <div class="product-box">
+    <div class="glass-product-card product-box">
         <div>
-            <h2>White Shirt ⭐</h2>
-            <p><b>Top Rated by Customers</b></p>
-            <div class="rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
-            <img src="../assets/images/product4/shirt.png" alt="White Shirt" class="product-img" onerror="this.src='https://placehold.co/200x200?text=White+Shirt';">
+            <span class="glass-badge">Clothing</span>
+            <h2>White Shirt</h2>
+            <div class="rating-label"><i class="fa-solid fa-star"></i> 4.9 / 5 Top Rated</div>
+            <div class="glass-img-stage">
+                <img src="../assets/images/product4/shirt.png" alt="White Shirt" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=White+Shirt';">
+            </div>
         </div>
         <div>
-            <div class="price">₹1099</div>
+            <div class="glass-price">₹1099</div>
             <form method="POST" action="">
                 <input type="hidden" name="product_name" value="White Shirt">
                 <input type="hidden" name="product_price" value="1099">
                 <input type="hidden" name="product_category" value="Clothing">
                 <input type="hidden" name="product_image" value="product4/shirt.png">
-                <button type="submit" name="add_to_cart">Add to Cart</button>
+                <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
             </form>
         </div>
     </div>
 
-</div> 
+    </div>
+</div>
+<?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

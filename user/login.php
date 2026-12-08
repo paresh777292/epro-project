@@ -6,6 +6,7 @@ if (session_status() == PHP_SESSION_NONE) {
 if (file_exists('../db_connect.php')) {
     include '../db_connect.php';
 }
+require_once '../includes/mailer.php';
 
 $error = "";
 
@@ -42,12 +43,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
                 if ($res && $res->num_rows > 0) {
                     $user = $res->fetch_assoc();
-                    if ($password === $user['password']) {
-                        $_SESSION['user_id'] = $user['id'];
-                        $_SESSION['user_name'] = $user['name'];
-                        $_SESSION['user_email'] = $user['email'];
-                        header("Location: " . $redirect_target);
-                        exit();
+                    if (epro_verify_and_upgrade_password($conn, 'users', $user['id'], $password, $user['password'])) {
+                        $otp_res = epro_issue_email_otp($conn, $user['email'], $user['name'], 'login');
+                        if (!($otp_res['ok'] ?? false)) {
+                            $error = $otp_res['error'] ?? "Could not send login verification code. Please try again.";
+                        } else {
+                            unset($_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email'], $_SESSION['pending_signup']);
+                            $_SESSION['pending_login'] = [
+                                'user_id' => intval($user['id']),
+                                'name' => $user['name'],
+                                'email' => $user['email'],
+                                'redirect' => $redirect_target,
+                                'last_sent' => time()
+                            ];
+                            epro_store_otp_feedback($otp_res);
+                            $stmt->close();
+                            header("Location: verify_otp.php?purpose=login");
+                            exit();
+                        }
                     } else {
                         $error = "wrong Password!";
                     }
@@ -138,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             <label>Password</label>
             <input type="password" name="password" placeholder="Enter password" required>
         </div>
-        <button type="submit" name="login" class="btn">Login</button>
+        <button type="submit" name="login" class="btn">Send Login Code &amp; Continue</button>
     </form>
     <div class="link">
         Don't have an account? <a href="signup.php">Sign Up</a>

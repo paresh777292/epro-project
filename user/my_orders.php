@@ -17,18 +17,62 @@ if (!isset($_SESSION['user_id'])) {
 require_once __DIR__ . '/../db_connect.php';
 $epro_base = epro_base_url();
 
-$user_id = $_SESSION['user_id'];
+$user_id = intval($_SESSION['user_id']);
 $user_name = $_SESSION['user_name'] ?? '';
+$order_msg = '';
+$order_err = '';
+
+// Handle order cancellation for pending/confirmed orders
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'cancel_order') {
+    $cancel_id = intval($_POST['order_id'] ?? 0);
+    if ($cancel_id > 0) {
+        $chk = $conn->prepare("SELECT order_status FROM orders WHERE id = ? AND user_id = ? LIMIT 1");
+        $chk->bind_param("ii", $cancel_id, $user_id);
+        $chk->execute();
+        $found = $chk->get_result()->fetch_assoc();
+        $chk->close();
+
+        if ($found && in_array(strtolower((string)$found['order_status']), ['pending', 'confirmed'], true)) {
+            $upd = $conn->prepare("UPDATE orders SET order_status = 'cancelled' WHERE id = ? AND user_id = ?");
+            $upd->bind_param("ii", $cancel_id, $user_id);
+            if ($upd->execute()) {
+                $order_msg = "Order #" . str_pad((string)$cancel_id, 6, '0', STR_PAD_LEFT) . " cancelled.";
+            } else {
+                $order_err = "Could not cancel order.";
+            }
+            $upd->close();
+        } else {
+            $order_err = "Only pending or confirmed orders can be cancelled.";
+        }
+    }
+}
+
+$allowed_statuses = ['all', 'pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+$filter_status = strtolower(trim($_GET['status'] ?? 'all'));
+if (!in_array($filter_status, $allowed_statuses, true)) {
+    $filter_status = 'all';
+}
 
 // Fetch user's orders with prepared statement (SECURE)
-$orders_stmt = $conn->prepare(
-    "SELECT id, order_date, total_amount, subtotal, discount_amount, tax_amount, 
-            coupon_code, payment_status, order_status, delivery_address, utr_number
-     FROM orders 
-     WHERE user_id = ? 
-     ORDER BY order_date DESC"
-);
-$orders_stmt->bind_param("i", $user_id);
+if ($filter_status !== 'all') {
+    $orders_stmt = $conn->prepare(
+        "SELECT id, order_date, total_amount, subtotal, discount_amount, tax_amount, 
+                coupon_code, payment_status, order_status, delivery_address, utr_number
+         FROM orders 
+         WHERE user_id = ? AND LOWER(order_status) = ?
+         ORDER BY order_date DESC"
+    );
+    $orders_stmt->bind_param("is", $user_id, $filter_status);
+} else {
+    $orders_stmt = $conn->prepare(
+        "SELECT id, order_date, total_amount, subtotal, discount_amount, tax_amount, 
+                coupon_code, payment_status, order_status, delivery_address, utr_number
+         FROM orders 
+         WHERE user_id = ? 
+         ORDER BY order_date DESC"
+    );
+    $orders_stmt->bind_param("i", $user_id);
+}
 $orders_stmt->execute();
 $orders_result = $orders_stmt->get_result();
 
@@ -64,9 +108,36 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Orders - EPRO</title>
+    <title>My Orders & Management - EPRO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
+        .order-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+        .order-filter-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .order-filter-pill:hover, .order-filter-pill.active {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+        .btn-cancel {
+            background: rgba(244, 63, 94, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+        .btn-cancel:hover {
+            background: rgba(244, 63, 94, 0.28);
+            color: #fff;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -78,12 +149,13 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             color: #e2e8f0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
         }
 
         .container {
             max-width: 1200px;
-            margin: 0 auto;
+            margin: 28px auto;
+            padding: 0 20px 40px 20px;
         }
 
         .header {
@@ -461,11 +533,43 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
     </style>
 </head>
 <body>
+    <nav class="glass-navbar">
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        </div>
+        <div class="glass-nav-links">
+            <a href="../index.php">Home</a>
+            <a href="products.php">Products</a>
+            <a href="wishlist.php">Wishlist</a>
+            <a href="my_orders.php" class="active">Manage Orders</a>
+            <a href="profile.php">Profile Settings</a>
+        </div>
+    </nav>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1><i class="fas fa-box-open"></i> My Orders</h1>
-            <p>View and track all your past orders</p>
+            <h1><i class="fas fa-box-open"></i> My Orders & Management</h1>
+            <p>Track, filter, download invoices, or cancel eligible orders</p>
+        </div>
+
+        <?php if ($order_msg !== ''): ?>
+            <div class="glass-alert-success"><?php echo htmlspecialchars($order_msg); ?></div>
+        <?php endif; ?>
+        <?php if ($order_err !== ''): ?>
+            <div class="glass-alert-error"><?php echo htmlspecialchars($order_err); ?></div>
+        <?php endif; ?>
+
+        <div class="order-filter-bar">
+            <?php foreach ($allowed_statuses as $st_opt): ?>
+                <a href="my_orders.php?status=<?php echo urlencode($st_opt); ?>"
+                   class="order-filter-pill <?php echo $filter_status === $st_opt ? 'active' : ''; ?>">
+                    <?php echo ucfirst($st_opt); ?>
+                </a>
+            <?php endforeach; ?>
         </div>
 
         <!-- Orders List -->
@@ -586,10 +690,20 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
                             <a href="invoice.php?order_id=<?php echo intval($order['id']); ?>" class="btn btn-primary">
                                 <i class="fas fa-file-pdf"></i> View Invoice
                             </a>
-                            <?php if (strtolower($order['order_status']) !== 'delivered'): ?>
-                                <button class="btn btn-secondary" onclick="trackOrder(<?php echo intval($order['id']); ?>)">
+                            <?php if (strtolower($order['order_status']) !== 'delivered' && strtolower($order['order_status']) !== 'cancelled'): ?>
+                                <button type="button" class="btn btn-secondary"
+                                        onclick="trackOrder(<?php echo intval($order['id']); ?>, <?php echo htmlspecialchars(json_encode($order['order_status']), ENT_QUOTES); ?>, <?php echo htmlspecialchars(json_encode($order['payment_status']), ENT_QUOTES); ?>)">
                                     <i class="fas fa-map-marker-alt"></i> Track Order
                                 </button>
+                            <?php endif; ?>
+                            <?php if (in_array(strtolower((string)$order['order_status']), ['pending', 'confirmed'], true)): ?>
+                                <form method="POST" action="my_orders.php?status=<?php echo urlencode($filter_status); ?>" style="display:inline;" onsubmit="return confirm('Cancel this order?');">
+                                    <input type="hidden" name="action" value="cancel_order">
+                                    <input type="hidden" name="order_id" value="<?php echo intval($order['id']); ?>">
+                                    <button type="submit" class="btn btn-cancel">
+                                        <i class="fas fa-times-circle"></i> Cancel Order
+                                    </button>
+                                </form>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -600,10 +714,11 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
     <script>
-        function trackOrder(orderId) {
-            showToast('Tracking details will be sent to your email shortly', 'info');
-            // Future: Integrate with logistics API
+        function trackOrder(orderId, status, paymentStatus) {
+            const label = String(orderId).padStart(6, '0');
+            showToast(`Order #${label}: Status is "${status}" (Payment: ${paymentStatus})`, 'info');
         }
     </script>
+    <?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

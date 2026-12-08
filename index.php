@@ -351,7 +351,12 @@ if (isset($conn) && $conn) {
 
 <!-- Navigation Bar -->
 <nav class="navbar">
-    <a href="index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    <div class="epro-nav-brand-group">
+        <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i> All
+        </button>
+        <a href="index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    </div>
     <div class="nav-links">
         <a href="index.php" style="color:#38bdf8;">Home</a>
         <a href="#about">About</a>
@@ -367,7 +372,9 @@ if (isset($conn) && $conn) {
         </a>
 
         <?php if (isset($_SESSION['admin'])): ?>
-            <a href="admin/dashboard.php" style="color: #a78bfa;"><i class="fa-solid fa-lock"></i> Admin Panel</a>
+            <a href="admin/dashboard.php" style="color: #a78bfa;"><i class="fa-solid fa-lock"></i> Admin Dashboard</a>
+        <?php else: ?>
+            <a href="admin/admin_login.php" style="color: #a78bfa;"><i class="fa-solid fa-lock"></i> Admin</a>
         <?php endif; ?>
 
         <?php if (!empty($user_initial)): ?>
@@ -480,7 +487,7 @@ if (isset($conn) && $conn) {
 </div>
 <script src="assets/js/script.js"></script>
 <!-- index.php ke liye: <script src="assets/js/script.js"></script> -->
-
+<?php include __DIR__ . '/includes/left_sidebar.php'; ?>
 </body>
 
 </html>

@@ -12,6 +12,16 @@ if (file_exists('../db_connect.php')) {
 
 $user_id = $_SESSION['user_id'] ?? null;
 
+$prod_id_map = [];
+if (isset($conn) && $conn) {
+    $id_res = mysqli_query($conn, "SELECT id, name FROM products WHERE name IN ('Perfume', 'Trimmer', 'Hair Dryer', 'Smart ring')");
+    if ($id_res) {
+        while ($r = mysqli_fetch_assoc($id_res)) {
+            $prod_id_map[$r['name']] = intval($r['id']);
+        }
+    }
+}
+
 // Handle Add to Cart Form Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     if (isset($conn) && $conn) {
@@ -52,266 +62,151 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exclusive Collection - E-PRO Store</title>
-    <!-- Font Awesome Icons for Sharp Vectors -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
-        /* 1. Basic Reset */
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: #f0f2f5;
-            margin: 0;
-            padding: 40px 20px;
-            color: #333;
-        }
-
-        h1 {
-            text-align: center;
-            color: #1a1a1a;
-            margin-bottom: 50px;
-            font-size: 2.5rem;
-        }
-
-        /* 2. Container */
-        .container {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            flex-wrap: wrap;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        /* 3. Product Card Design */
-        .product-box {
-            background: white;
-            width: 260px;
-            padding: 20px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-            border: 1px solid #efefef;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-box:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 14px 35px rgba(0,0,0,0.12);
-        }
-
-        /* 4. Product Image Container & Floating Heart Button */
-        .product-image-wrapper {
-            position: relative;
-            width: 100%;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #f9f9f9;
-            margin-bottom: 15px;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .product-box:hover .product-img {
-            transform: scale(1.04);
-        }
-
-        /* White Floating Heart Button */
-        .wishlist-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 38px;
-            height: 38px;
-            background: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease;
-            padding: 0;
-            z-index: 10;
-            outline: none;
-        }
-
-        .wishlist-btn:hover {
-            transform: scale(1.15);
-        }
-
-        .wishlist-btn i {
-            font-size: 18px;
-            color: #64748b;
-            transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        /* Red Fill State when Liked */
-        .wishlist-btn.active i {
-            color: #ef4444 !important;
-            transform: scale(1.1);
-        }
-
-        /* 5. Typography */
-        .product-box h2 {
-            font-size: 20px;
-            margin: 10px 0 6px 0;
-            color: #2d3436;
-        }
-
-        .product-box p {
-            font-size: 13px;
-            color: #d63031;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        /* 6. Price & Button */
-        .price {
-            font-size: 22px;
-            font-weight: 800;
-            color: #27ae60;
-            margin-bottom: 15px;
-        }
-
-        .btn-add-cart {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #0984e3;
-            color: white;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .btn-add-cart:hover {
-            background: #074b83;
-        }
-
-        .btn-add-cart:active {
-            transform: scale(0.98);
-        }
+        .product-box h2 { font-size: 20px; color: #f8fafc; margin-bottom: 4px; }
+        .stock-note { font-size: 12px; color: #f472b6; font-weight: 600; margin-bottom: 12px; }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
-    <h1>Exclusive Collection ⚠️</h1>
+    <nav class="glass-navbar">
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        </div>
+        <div class="glass-nav-links">
+            <a href="../index.php">Home</a>
+            <a href="products.php">All Products</a>
+            <a href="product1.php" class="active">Collection 1</a>
+            <a href="product2.php">Collection 2</a>
+            <a href="product3.php">Collection 3</a>
+            <a href="product4.php">Collection 4</a>
+            <a href="wishlist.php">Wishlist</a>
+            <a href="cart.php">Cart</a>
+        </div>
+    </nav>
 
-    <div class="container">
+    <div class="glass-shell">
+        <h1 class="glass-title">Exclusive Collection</h1>
+        <p class="glass-subtitle">Curated lifestyle essentials & smart accessories</p>
+
+        <div class="glass-grid">
 
         <!-- Product 1: Perfume -->
-        <div class="product-box">
+        <div class="glass-product-card product-box">
             <div>
+                <span class="glass-badge">Fragrance</span>
                 <h2>Perfume</h2>
-                <p>Limited Stock Available</p>
-                <div class="product-image-wrapper">
-                    <button type="button" class="wishlist-btn" onclick="toggleHeart(this, 1)" aria-label="Like Perfume">
+                <p class="stock-note">Limited Stock Available</p>
+                <div class="glass-img-stage">
+                    <button type="button" class="glass-wishlist-btn" onclick="toggleHeart(this, <?php echo $prod_id_map['Perfume'] ?? 0; ?>)" aria-label="Like Perfume">
                         <i class="fa-regular fa-heart"></i>
                     </button>
-                    <img src="../assets/images/product1/product1d.png" class="product-img" alt="Perfume" onerror="this.src='https://placehold.co/200x200?text=Perfume';">
+                    <img src="../assets/images/product1/product1d.png" alt="Perfume" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Perfume';">
                 </div>
             </div>
             <div>
-                <div class="price">₹1299</div>
+                <div class="glass-price">₹1299</div>
                 <form method="POST" action="">
                     <input type="hidden" name="product_name" value="Perfume">
                     <input type="hidden" name="product_price" value="1299">
                     <input type="hidden" name="product_category" value="Fragrance">
                     <input type="hidden" name="product_image" value="product1/product1d.png">
-                    <button type="submit" name="add_to_cart" class="btn-add-cart">Add to Cart</button>
+                    <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
                 </form>
             </div>
         </div>
 
         <!-- Product 2: Trimmer -->
-        <div class="product-box">
+        <div class="glass-product-card product-box">
             <div>
+                <span class="glass-badge">Grooming</span>
                 <h2>Trimmer</h2>
-                <p>Limited Stock Available</p>
-                <div class="product-image-wrapper">
-                    <button type="button" class="wishlist-btn" onclick="toggleHeart(this, 2)" aria-label="Like Trimmer">
+                <p class="stock-note">Limited Stock Available</p>
+                <div class="glass-img-stage">
+                    <button type="button" class="glass-wishlist-btn" onclick="toggleHeart(this, <?php echo $prod_id_map['Trimmer'] ?? 0; ?>)" aria-label="Like Trimmer">
                         <i class="fa-regular fa-heart"></i>
                     </button>
-                    <img src="../assets/images/product1/trim.png" class="product-img" alt="Trimmer" onerror="this.src='https://placehold.co/200x200?text=Trimmer';">
+                    <img src="../assets/images/product1/trim.png" alt="Trimmer" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Trimmer';">
                 </div>
             </div>
             <div>
-                <div class="price">₹1450</div>
+                <div class="glass-price">₹1450</div>
                 <form method="POST" action="">
                     <input type="hidden" name="product_name" value="Trimmer">
                     <input type="hidden" name="product_price" value="1450">
                     <input type="hidden" name="product_category" value="Grooming">
                     <input type="hidden" name="product_image" value="product1/trim.png">
-                    <button type="submit" name="add_to_cart" class="btn-add-cart">Add to Cart</button>
+                    <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
                 </form>
             </div>
         </div>
 
         <!-- Product 3: Hair Dryer -->
-        <div class="product-box">
+        <div class="glass-product-card product-box">
             <div>
+                <span class="glass-badge">Appliances</span>
                 <h2>Hair Dryer</h2>
-                <p>Limited Stock Available</p>
-                <div class="product-image-wrapper">
-                    <button type="button" class="wishlist-btn" onclick="toggleHeart(this, 3)" aria-label="Like Hair Dryer">
+                <p class="stock-note">Limited Stock Available</p>
+                <div class="glass-img-stage">
+                    <button type="button" class="glass-wishlist-btn" onclick="toggleHeart(this, <?php echo $prod_id_map['Hair Dryer'] ?? 0; ?>)" aria-label="Like Hair Dryer">
                         <i class="fa-regular fa-heart"></i>
                     </button>
-                    <img src="../assets/images/product1/hair.png" class="product-img" alt="Hair Dryer" onerror="this.src='https://placehold.co/200x200?text=Hair+Dryer';">
+                    <img src="../assets/images/product1/hair.png" alt="Hair Dryer" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Hair+Dryer';">
                 </div>
             </div>
             <div>
-                <div class="price">₹2200</div>
+                <div class="glass-price">₹2200</div>
                 <form method="POST" action="">
                     <input type="hidden" name="product_name" value="Hair Dryer">
                     <input type="hidden" name="product_price" value="2200">
                     <input type="hidden" name="product_category" value="Appliances">
                     <input type="hidden" name="product_image" value="product1/hair.png">
-                    <button type="submit" name="add_to_cart" class="btn-add-cart">Add to Cart</button>
+                    <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
                 </form>
             </div>
         </div>
 
         <!-- Product 4: Smart Ring -->
-        <div class="product-box">
+        <div class="glass-product-card product-box">
             <div>
+                <span class="glass-badge">Wearables</span>
                 <h2>Smart ring</h2>
-                <p>Limited Stock Available</p>
-                <div class="product-image-wrapper">
-                    <button type="button" class="wishlist-btn" onclick="toggleHeart(this, 4)" aria-label="Like Smart ring">
+                <p class="stock-note">Limited Stock Available</p>
+                <div class="glass-img-stage">
+                    <button type="button" class="glass-wishlist-btn" onclick="toggleHeart(this, <?php echo $prod_id_map['Smart ring'] ?? 0; ?>)" aria-label="Like Smart ring">
                         <i class="fa-regular fa-heart"></i>
                     </button>
-                    <img src="../assets/images/product1/ring.png" class="product-img" alt="Smart ring" onerror="this.src='https://placehold.co/200x200?text=Smart+Ring';">
+                    <img src="../assets/images/product1/ring.png" alt="Smart ring" onerror="this.src='https://placehold.co/200x200/1e293b/38bdf8?text=Smart+Ring';">
                 </div>
             </div>
             <div>
-                <div class="price">₹12500</div>
+                <div class="glass-price">₹12500</div>
                 <form method="POST" action="">
                     <input type="hidden" name="product_name" value="Smart ring">
                     <input type="hidden" name="product_price" value="12500">
                     <input type="hidden" name="product_category" value="Wearables">
                     <input type="hidden" name="product_image" value="product1/ring.png">
-                    <button type="submit" name="add_to_cart" class="btn-add-cart">Add to Cart</button>
+                    <button type="submit" name="add_to_cart" class="glass-btn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
                 </form>
             </div>
         </div>
 
+        </div>
     </div>
 
     <script src="../assets/js/script.js"></script>
     <script>
     function toggleHeart(btn, productId) {
+        if (!productId || productId <= 0) {
+            alert('Please add this item to cart once to initialize it in the store catalog before wishlisting.');
+            return;
+        }
         const icon = btn.querySelector('i');
         btn.classList.toggle('active');
 
@@ -333,8 +228,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
         fetch(targetUrl, {
             method: 'POST',
             body: formData
-        }).catch(err => console.error('Wishlist error:', err));
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success) {
+                btn.classList.toggle('active');
+                icon.classList.toggle('fa-solid');
+                icon.classList.toggle('fa-regular');
+            }
+        })
+        .catch(err => {
+            console.error('Wishlist error:', err);
+            btn.classList.toggle('active');
+            icon.classList.toggle('fa-solid');
+            icon.classList.toggle('fa-regular');
+        });
     }
     </script>
+    <?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

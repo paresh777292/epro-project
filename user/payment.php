@@ -295,7 +295,12 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
 
 <div class="checkout-container">
     <div class="top-bar">
-        <h1><i class="fa-solid fa-shield-halved"></i> Checkout & Payment</h1>
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <h1><i class="fa-solid fa-shield-halved"></i> Checkout & Payment</h1>
+        </div>
         <div class="back-links">
             <a href="cart.php"><i class="fa-solid fa-arrow-left"></i> Back to Cart</a>
             <a href="products.php">Continue Shopping</a>
@@ -637,5 +642,6 @@ document.addEventListener('DOMContentLoaded', () => {
     refreshTotalsUI();
 });
 </script>
+<?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

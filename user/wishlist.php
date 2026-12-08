@@ -49,7 +49,7 @@ $stmt->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Wishlist - E-PRO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/glass.css">
     <style>
         * {
             margin: 0;
@@ -62,12 +62,13 @@ $stmt->close();
             color: #e2e8f0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
         }
 
         .container {
             max-width: 1200px;
-            margin: 0 auto;
+            margin: 28px auto;
+            padding: 0 20px 40px 20px;
         }
 
         .header {
@@ -328,6 +329,25 @@ $stmt->close();
     </style>
 </head>
 <body>
+    <nav class="glass-navbar">
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        </div>
+        <div class="glass-nav-links">
+            <a href="../index.php">Home</a>
+            <a href="products.php">Products</a>
+            <a href="wishlist.php" class="active">Wishlist</a>
+            <?php if (!empty($user_id)): ?>
+                <a href="my_orders.php">My Orders</a>
+                <a href="profile.php">Profile Settings</a>
+            <?php endif; ?>
+            <a href="cart.php">Cart</a>
+        </div>
+    </nav>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -511,5 +531,6 @@ $stmt->close();
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', () => WishlistPageManager.init());
     </script>
+    <?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

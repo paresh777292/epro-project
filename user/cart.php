@@ -84,75 +84,95 @@ if (isset($conn)) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Your Shopping Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart | E-PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
-        body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
-        h2 { color: #38bdf8; margin-bottom: 25px; }
-        .cart-container { max-width: 900px; margin: auto; background: #1e293b; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .cart-container { max-width: 960px; margin: 0 auto; overflow: hidden; }
         table { width: 100%; border-collapse: collapse; }
-        thead { background: #0284c7; color: white; }
-        th, td { padding: 14px; border-bottom: 1px solid #334155; text-align: center; }
-        img { border-radius: 8px; object-fit: cover; background: #334155; }
-        .empty-msg { padding: 40px; font-size: 18px; color: #94a3b8; }
-        .btn-group { margin-top: 25px; }
-        .btn { padding: 10px 20px; text-decoration: none; color: white; border-radius: 6px; font-weight: bold; margin: 5px; display: inline-block; }
-        .btn-pay { background: #10b981; }
-        .btn-clear { background: #ef4444; }
-        .btn:hover { opacity: 0.9; }
+        thead { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+        th, td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 14px; }
+        img.cart-thumb { border-radius: 10px; object-fit: cover; background: rgba(15, 23, 42, 0.8); }
+        .empty-msg { padding: 45px 20px; font-size: 16px; color: #94a3b8; }
+        .btn-group { margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .btn-group .glass-btn { width: auto; min-width: 190px; }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
-    <h2>Your Shopping Cart</h2>
+    <nav class="glass-navbar">
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        </div>
+        <div class="glass-nav-links">
+            <a href="../index.php">Home</a>
+            <a href="products.php">Products</a>
+            <a href="wishlist.php">Wishlist</a>
+            <a href="cart.php" class="active">Cart</a>
+            <?php if ($user_id): ?>
+                <a href="my_orders.php">My Orders</a>
+                <a href="profile.php">Profile</a>
+            <?php endif; ?>
+        </div>
+    </nav>
 
-    <div class="cart-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Image</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($cart_items)): ?>
-                    <?php foreach ($cart_items as $row): 
-                        $subtotal = $row['price'] * $row['quantity'];
-                        $total_bill += $subtotal;
-                        
-                        $final_img = epro_resolve_image($row['image'] ?? '', 'relative');
-                    ?>
+    <div class="glass-shell">
+        <h2 class="glass-title">Your Shopping Cart</h2>
+        <p class="glass-subtitle">Review your items before proceeding to secure UPI checkout</p>
+
+        <div class="glass-card cart-container">
+            <table>
+                <thead>
                     <tr>
-                        <td><?php echo htmlspecialchars($row['name']); ?></td>
-                        <td>
-                            <img src="<?php echo $final_img; ?>" width="60" height="60" alt="<?php echo htmlspecialchars($row['name']); ?>" onerror="this.onerror=null; this.src='https://placehold.co/60x60?text=Product';">
-                        </td>
-                        <td>₹<?php echo number_format($row['price'], 2); ?></td>
-                        <td><?php echo $row['quantity']; ?></td>
-                        <td>₹<?php echo number_format($subtotal, 2); ?></td>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
                     </tr>
-                    <?php endforeach; ?>
-                    <tr>
-                        <td colspan="4" style="text-align:right; font-weight:bold;">Grand Total:</td>
-                        <td style="font-weight:bold; color:#38bdf8;">₹<?php echo number_format($total_bill, 2); ?></td>
-                    </tr>
-                <?php else: ?>
-                    <tr>
-                        <td colspan="5" class="empty-msg">Your Cart is Empty!</td>
-                    </tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php if (!empty($cart_items)): ?>
+                        <?php foreach ($cart_items as $row): 
+                            $subtotal = $row['price'] * $row['quantity'];
+                            $total_bill += $subtotal;
+                            $final_img = epro_resolve_image($row['image'] ?? '', 'relative');
+                        ?>
+                        <tr>
+                            <td style="font-weight:600; color:#f1f5f9;"><?php echo htmlspecialchars($row['name']); ?></td>
+                            <td>
+                                <img class="cart-thumb" src="<?php echo htmlspecialchars($final_img); ?>" width="60" height="60" alt="<?php echo htmlspecialchars($row['name']); ?>" onerror="this.onerror=null; this.src='https://placehold.co/60x60/1e293b/38bdf8?text=Product';">
+                            </td>
+                            <td>₹<?php echo number_format($row['price'], 2); ?></td>
+                            <td><?php echo intval($row['quantity']); ?></td>
+                            <td style="color:#34d399; font-weight:600;">₹<?php echo number_format($subtotal, 2); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                        <tr>
+                            <td colspan="4" style="text-align:right; font-weight:bold; color:#cbd5e1;">Grand Total:</td>
+                            <td style="font-weight:bold; font-size:17px; color:#38bdf8;">₹<?php echo number_format($total_bill, 2); ?></td>
+                        </tr>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="empty-msg">Your Cart is Empty!</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-group">
+            <a href="payment.php" class="glass-btn glass-btn-success"><i class="fa-solid fa-credit-card"></i> Proceed to Payment</a>
+            <a href="clear_cart.php" class="glass-btn glass-btn-danger" onclick="return confirm('Clear entire cart?');"><i class="fa-solid fa-trash"></i> Clear Cart</a>
+            <a href="products.php" class="glass-btn"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+        </div>
     </div>
 
-    <div class="btn-group">
-        <a href="payment.php" class="btn btn-pay">Proceed to Payment</a>
-        <a href="clear_cart.php" class="btn btn-clear" onclick="return confirm('Clear entire cart?');">Clear Cart</a>
-        <br><br>
-        <a href="../index.php" style="text-decoration: none; color: #38bdf8;">← Continue Shopping</a>
-    </div>
-
+    <?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

@@ -515,7 +515,12 @@ $epro_base = epro_base_url();
 
 <!-- Navigation Bar -->
 <nav class="navbar">
-    <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    <div class="epro-nav-brand-group">
+        <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i> All
+        </button>
+        <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    </div>
     
     <!-- Live Search Bar -->
     <div class="search-bar-wrapper">
@@ -876,6 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
 if (file_exists(__DIR__ . '/../includes/cart_drawer.php')) {
     include __DIR__ . '/../includes/cart_drawer.php';
 }
+include __DIR__ . '/../includes/left_sidebar.php';
 ?>
 </body>
 </html>

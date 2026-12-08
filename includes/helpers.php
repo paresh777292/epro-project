@@ -104,3 +104,37 @@ if (!function_exists('epro_resolve_image')) {
         return '../' . $matched;
     }
 }
+
+if (!function_exists('epro_verify_and_upgrade_password')) {
+    /**
+     * Verify a password against a stored hash (or legacy plaintext row and upgrade it to a hash).
+     */
+    function epro_verify_and_upgrade_password($conn, $table, $row_id, $plain_password, $stored_password) {
+        if (!in_array($table, ['users', 'admin'], true)) {
+            return false;
+        }
+
+        $stored_str = (string)$stored_password;
+        $info = password_get_info($stored_str);
+
+        if (!empty($info['algo'])) {
+            return password_verify($plain_password, $stored_str);
+        }
+
+        if (!hash_equals($stored_str, (string)$plain_password)) {
+            return false;
+        }
+
+        $new_hash = password_hash($plain_password, PASSWORD_DEFAULT);
+        if ($new_hash && $conn) {
+            $id_int = intval($row_id);
+            $stmt = $conn->prepare("UPDATE `{$table}` SET password = ? WHERE id = ?");
+            if ($stmt) {
+                $stmt->bind_param("si", $new_hash, $id_int);
+                $stmt->execute();
+                $stmt->close();
+            }
+        }
+        return true;
+    }
+}

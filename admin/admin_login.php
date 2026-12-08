@@ -32,40 +32,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
     if (!empty($username) && !empty($password)) {
         if (isset($conn) && $conn) {
-            $username_clean = mysqli_real_escape_string($conn, $username);
-            $query = "SELECT * FROM admin WHERE username = '$username_clean' LIMIT 1";
-            $res = mysqli_query($conn, $query);
+            $stmt = $conn->prepare("SELECT id, username, password FROM admin WHERE username = ? LIMIT 1");
+            if ($stmt) {
+                $stmt->bind_param("s", $username);
+                $stmt->execute();
+                $res = $stmt->get_result();
 
-            if ($res && mysqli_num_rows($res) > 0) {
-                $row = mysqli_fetch_assoc($res);
-                
-                // Plain Text ya Hash Password Match
-                if ($password === $row['password'] || password_verify($password, $row['password'])) {
-                    $_SESSION['admin'] = $row['username'];
-                    header("Location: dashboard.php");
-                    exit();
-                } else {
-                    $error = "Galat Password!";
-                }
-            } else {
-                // Fallback default login
-                if ($username === 'admin' && $password === 'admin123') {
-                    $_SESSION['admin'] = 'admin';
-                    header("Location: dashboard.php");
-                    exit();
+                if ($res && $res->num_rows > 0) {
+                    $row = $res->fetch_assoc();
+                    if (epro_verify_and_upgrade_password($conn, 'admin', $row['id'], $password, $row['password'])) {
+                        $_SESSION['admin'] = $row['username'];
+                        $stmt->close();
+                        header("Location: dashboard.php");
+                        exit();
+                    } else {
+                        $error = "Galat Password!";
+                    }
                 } else {
                     $error = "Admin Username nahi mila!";
                 }
+                $stmt->close();
+            } else {
+                $error = "Database error!";
             }
         } else {
-            // Database disconnected fallback
-            if ($username === 'admin' && $password === 'admin123') {
-                $_SESSION['admin'] = 'admin';
-                header("Location: dashboard.php");
-                exit();
-            } else {
-                $error = "Database connect nahi hai!";
-            }
+            $error = "Database connect nahi hai!";
         }
     } else {
         $error = "Kripya Username aur Password dono bharein!";
@@ -77,86 +68,84 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - E-PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            background: #f0f2f5; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-            margin: 0; 
+        body.glass-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
-        .login-card { 
-            background: white; 
-            padding: 30px; 
-            border-radius: 10px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-            width: 320px; 
-            text-align: center; 
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+            padding: 36px 30px;
+            text-align: center;
         }
-        h2 { margin-bottom: 20px; color: #333; }
-        .input-group { margin-bottom: 15px; text-align: left; }
-        .input-group label { display: block; font-size: 14px; margin-bottom: 5px; color: #555; }
-        .input-group input { 
-            width: 100%; 
-            padding: 10px; 
-            border: 1px solid #ccc; 
-            border-radius: 6px; 
-            box-sizing: border-box; 
-            font-size: 14px; 
+        .admin-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px auto;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #38bdf8;
         }
-        .btn-login { 
-            width: 100%; 
-            padding: 11px; 
-            background: #007bff; 
-            color: white; 
-            border: none; 
-            border-radius: 6px; 
-            font-size: 16px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            margin-top: 10px; 
+        .login-card h2 {
+            margin-bottom: 6px;
+            font-size: 24px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .btn-login:hover { background: #0056b3; }
-        .error-msg { 
-            background: #f8d7da; 
-            color: #721c24; 
-            padding: 8px; 
-            border-radius: 5px; 
-            margin-bottom: 15px; 
-            font-size: 13px; 
+        .login-sub {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 22px;
         }
-        .back-link { display: block; margin-top: 15px; text-decoration: none; color: #666; font-size: 13px; }
-        .back-link:hover { color: #007bff; }
+        .input-group { margin-bottom: 16px; text-align: left; }
+        .input-group label { display: block; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
+        .back-link { display: inline-block; margin-top: 18px; text-decoration: none; color: #94a3b8; font-size: 13px; }
+        .back-link:hover { color: #38bdf8; }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
-<div class="login-card">
+<div class="glass-card login-card">
+    <div class="admin-icon"><i class="fa-solid fa-shield-halved"></i></div>
     <h2>Admin Login</h2>
+    <p class="login-sub">Sign in to manage E-PRO Glassy Dashboard</p>
 
     <?php if (!empty($error)): ?>
-        <div class="error-msg"><?php echo $error; ?></div>
+        <div class="glass-alert-error"><?php echo htmlspecialchars($error); ?></div>
     <?php endif; ?>
 
     <!-- Action hamesha current file par rahega -->
     <form method="POST" action="admin_login.php">
         <div class="input-group">
             <label>Username</label>
-            <input type="text" name="username" placeholder="Enter username" required>
+            <input type="text" class="glass-input" name="username" placeholder="Enter username" required>
         </div>
 
         <div class="input-group">
             <label>Password</label>
-            <input type="password" name="password" placeholder="Enter password" required>
+            <input type="password" class="glass-input" name="password" placeholder="Enter password" required>
         </div>
 
-        <button type="submit" name="login" class="btn-login">Login to Panel</button>
+        <button type="submit" name="login" class="glass-btn" style="margin-top:8px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Login to Panel
+        </button>
     </form>
 
-    <a href="../index.php" class="back-link">← Back to Store</a>
+    <a href="../index.php" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
 </div>
 
 </body>

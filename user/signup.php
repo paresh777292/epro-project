@@ -8,6 +8,7 @@ if (file_exists('../db_connect.php')) {
 } elseif (file_exists('../config.php')) {
     include '../config.php';
 }
+require_once '../includes/mailer.php';
 
 $error = "";
 
@@ -17,7 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
     $password = trim($_POST['password'] ?? '');
 
     if (!empty($name) && !empty($email) && !empty($password)) {
-        if (isset($conn) && $conn) {
+        if (strlen($password) < 4) {
+            $error = "Password must be at least 4 characters!";
+        } elseif (isset($conn) && $conn) {
             // Validate email format
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = "Invalid email format!";
@@ -31,30 +34,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
                 if ($check_result && $check_result->num_rows > 0) {
                     $error = "This email is already registered!" ;
                 } else {
-                    // 2. Insert into users (SECURE - prepared statement)
-                    $insert_stmt = $conn->prepare(
-                        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
-                    );
-                    
-                    if (!$insert_stmt) {
-                        $error = "Database error. Please try again.";
+                    // 2. Issue 6-digit email verification code before creating the account
+                    $password_hash = password_hash($password, PASSWORD_DEFAULT);
+                    if (!$password_hash) {
+                        $error = "Security error. Please try again.";
                     } else {
-                        $insert_stmt->bind_param("sss", $name, $email, $password);
-                        
-                        if ($insert_stmt->execute()) {
-                            $user_id = $insert_stmt->insert_id;
-                            $_SESSION['user_id']    = $user_id;
-                            $_SESSION['user_name']  = $name;
-                            $_SESSION['user_email'] = $email;
-                            
-                            $insert_stmt->close();
-                            header("Location: products.php");
-                            exit();
+                        $otp_res = epro_issue_email_otp($conn, $email, $name, 'signup');
+                        if (!($otp_res['ok'] ?? false)) {
+                            $error = $otp_res['error'] ?? "Could not send verification code. Please try again.";
                         } else {
-                            $error = "Registration Error. Please try with a different email.";
-                            error_log("Signup SQL Error: " . $insert_stmt->error);
+                            unset($_SESSION['pending_login'], $_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email']);
+                            $_SESSION['pending_signup'] = [
+                                'name' => $name,
+                                'email' => $email,
+                                'password_hash' => $password_hash,
+                                'last_sent' => time()
+                            ];
+                            epro_store_otp_feedback($otp_res);
+
+                            $check_stmt->close();
+                            header("Location: verify_otp.php?purpose=signup");
+                            exit();
                         }
-                        $insert_stmt->close();
                     }
                 }
                 $check_stmt->close();
@@ -151,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
             <label>Password</label>
             <input type="password" name="password" placeholder="Create password" required>
         </div>
-        <button type="submit" name="signup" class="btn">Sign Up</button>
+        <button type="submit" name="signup" class="btn">Send Verification Code &amp; Sign Up</button>
     </form>
     <div class="link">
         Already have an account? <a href="login.php">Login</a>

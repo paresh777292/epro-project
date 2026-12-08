@@ -1,133 +1,114 @@
 <?php
 include("../config.php");
 
-if(isset($_POST['submit'])){
-    $name = trim($_POST['name']);
-    $msg = trim($_POST['msg']);
+$feedback_sent = false;
+if (isset($_POST['submit'])) {
+    $name = trim($_POST['name'] ?? '');
+    $msg = trim($_POST['msg'] ?? '');
 
-    if($name != "" && $msg != ""){
+    if ($name != "" && $msg != "") {
         $fb_stmt = $conn->prepare("INSERT INTO feedback (user_name, message) VALUES (?, ?)");
         if ($fb_stmt) {
             $fb_stmt->bind_param("ss", $name, $msg);
             $fb_stmt->execute();
             $fb_stmt->close();
-            echo "<p style='color:green; text-align:center;'>Thank you for your feedback!</p>";
+            $feedback_sent = true;
         }
     }
 }
 
-$result = mysqli_query($conn,"SELECT * FROM feedback ORDER BY id DESC");
+$result = mysqli_query($conn, "SELECT * FROM feedback ORDER BY id DESC");
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feedback - E-PRO</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/glass.css">
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            /* Animated gradient background */
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            background-image: url('../assets/images/graphics/bg-pattern.png'); /* add your graphic image */
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-attachment: fixed;
-        }
-
-        h2 {
-            text-align: center;
-            color: #007bff;
-            margin-top: 20px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-        }
-
         .feedback-form {
-            width: 90%;
-            max-width: 500px;
-            margin: 20px auto;
-            background: rgba(255,255,255,0.9); /* transparent white card */
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            max-width: 560px;
+            margin: 0 auto 36px auto;
+            padding: 28px;
         }
-
-        .feedback-form input, .feedback-form textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
-
-        .feedback-form button {
-            background: #28a745;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .feedback-form button:hover {
-            background: #218838;
-        }
-
+        .feedback-form .form-row { margin-bottom: 14px; }
         .reviews {
-            width: 90%;
-            max-width: 800px;
-            margin: 30px auto;
+            max-width: 820px;
+            margin: 0 auto;
         }
-
+        .reviews-heading {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
         .review-card {
-            background: rgba(255,255,255,0.95);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-
         .review-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
         }
-
-        .review-card b {
-            color: #007bff;
-        }
-
-        .review-card p {
-            margin: 5px 0 0 0;
-            color: #333;
-        }
+        .review-card b { color: #38bdf8; font-size: 15px; }
+        .review-card p { margin-top: 6px; color: #cbd5e1; line-height: 1.6; font-size: 14px; }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
-<h2>Share Your Feedback</h2>
+<nav class="glass-navbar">
+    <div class="epro-nav-brand-group">
+        <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i> All
+        </button>
+        <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+    </div>
+    <div class="glass-nav-links">
+        <a href="../index.php">Home</a>
+        <a href="products.php">Products</a>
+        <a href="wishlist.php">Wishlist</a>
+        <a href="feedback.php" class="active">Feedback</a>
+        <a href="cart.php">Cart</a>
+    </div>
+</nav>
 
-<div class="feedback-form">
-    <form method="post">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <textarea name="msg" placeholder="Write your feedback..." rows="5" required></textarea>
-        <button name="submit">Submit Feedback</button>
-    </form>
+<div class="glass-shell">
+    <h1 class="glass-title">Share Your Feedback</h1>
+    <p class="glass-subtitle">Tell us about your shopping experience on E-PRO Store</p>
+
+    <div class="glass-card feedback-form">
+        <?php if ($feedback_sent): ?>
+            <div class="glass-alert-success">Thank you for your feedback!</div>
+        <?php endif; ?>
+        <form method="post">
+            <div class="form-row">
+                <input type="text" class="glass-input" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-row">
+                <textarea class="glass-textarea" name="msg" placeholder="Write your feedback..." rows="4" required></textarea>
+            </div>
+            <button name="submit" class="glass-btn glass-btn-success">
+                <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+            </button>
+        </form>
+    </div>
+
+    <div class="reviews">
+        <h3 class="reviews-heading"><i class="fa-solid fa-comments"></i> User Reviews</h3>
+        <?php while ($result && $row = mysqli_fetch_assoc($result)): ?>
+            <div class="glass-card review-card">
+                <b><?php echo htmlspecialchars($row['user_name']); ?>:</b>
+                <p><?php echo htmlspecialchars($row['message']); ?></p>
+            </div>
+        <?php endwhile; ?>
+    </div>
 </div>
 
-<div class="reviews">
-    <h3 style="text-align:center; color:#007bff;">User Reviews</h3>
-    <?php while($row = mysqli_fetch_assoc($result)){ ?>
-        <div class="review-card">
-            <b><?php echo htmlspecialchars($row['user_name']); ?>:</b>
-            <p><?php echo htmlspecialchars($row['message']); ?></p>
-        </div>
-    <?php } ?>
-</div>
-
+<?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>

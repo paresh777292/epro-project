@@ -492,7 +492,12 @@ if (!empty($user_name)) {
 <body>
     <!-- Navigation -->
     <nav class="navbar">
-        <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        <div class="epro-nav-brand-group">
+            <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i> All
+            </button>
+            <a href="../index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
+        </div>
         <div class="nav-links">
             <a href="../index.php">Home</a>
             <a href="products.php">Products</a>
@@ -782,5 +787,6 @@ if (!empty($user_name)) {
     </script>
 
     <?php include __DIR__ . '/../includes/cart_drawer.php'; ?>
+    <?php include __DIR__ . '/../includes/left_sidebar.php'; ?>
 </body>
 </html>
