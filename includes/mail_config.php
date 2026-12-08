@@ -39,3 +39,12 @@ if (!defined('EPRO_SMTP_FROM_EMAIL')) {
 if (!defined('EPRO_SMTP_FROM_NAME')) {
     define('EPRO_SMTP_FROM_NAME', epro_smtp_env('SMTP_FROM_NAME', 'E-PRO Store'));
 }
+if (!defined('EPRO_MAIL_WEBHOOK_URL')) {
+    define('EPRO_MAIL_WEBHOOK_URL', epro_smtp_env('MAIL_WEBHOOK_URL', ''));
+}
+if (!defined('EPRO_MAIL_WEBHOOK_SECRET')) {
+    define('EPRO_MAIL_WEBHOOK_SECRET', epro_smtp_env('MAIL_WEBHOOK_SECRET', ''));
+}
+if (!defined('EPRO_BREVO_API_KEY')) {
+    define('EPRO_BREVO_API_KEY', epro_smtp_env('BREVO_API_KEY', ''));
+}

@@ -132,6 +132,130 @@ if (!function_exists('epro_smtp_send')) {
     }
 }
 
+if (!function_exists('epro_http_post_json')) {
+    /**
+     * Send an HTTPS POST JSON payload over port 443 (works on Render Free tier where SMTP ports are blocked).
+     */
+    function epro_http_post_json($url, $payload, $extra_headers = []) {
+        $body = json_encode($payload);
+        if ($body === false) {
+            return ['ok' => false, 'status' => 0, 'body' => '', 'error' => 'Failed to encode JSON payload'];
+        }
+
+        $headers = array_merge([
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'Content-Length: ' . strlen($body)
+        ], $extra_headers);
+
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+            $resp = curl_exec($ch);
+            $err = curl_error($ch);
+            $status = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
+            curl_close($ch);
+
+            if ($resp === false) {
+                return ['ok' => false, 'status' => $status, 'body' => '', 'error' => $err ?: 'HTTP request failed'];
+            }
+            return ['ok' => ($status >= 200 && $status < 300), 'status' => $status, 'body' => (string)$resp, 'error' => null];
+        }
+
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => implode("\r\n", $headers) . "\r\n",
+                'content' => $body,
+                'timeout' => 15,
+                'ignore_errors' => true,
+                'follow_location' => 1
+            ]
+        ]);
+        $resp = @file_get_contents($url, false, $ctx);
+        $status = 0;
+        if (!empty($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $status = intval($m[1]);
+        }
+        if ($resp === false) {
+            return ['ok' => false, 'status' => $status, 'body' => '', 'error' => 'HTTPS request failed'];
+        }
+        return ['ok' => ($status >= 200 && $status < 300), 'status' => $status, 'body' => (string)$resp, 'error' => null];
+    }
+}
+
+if (!function_exists('epro_send_via_webhook')) {
+    function epro_send_via_webhook($to_email, $to_name, $subject, $html_body, $text_body) {
+        $url = trim((string)EPRO_MAIL_WEBHOOK_URL);
+        if ($url === '') {
+            return ['sent' => false, 'mode' => 'unconfigured', 'error' => 'Webhook URL empty'];
+        }
+
+        $res = epro_http_post_json($url, [
+            'secret' => (string)EPRO_MAIL_WEBHOOK_SECRET,
+            'to_email' => $to_email,
+            'to_name' => $to_name ?: 'Customer',
+            'from_name' => (string)EPRO_SMTP_FROM_NAME,
+            'subject' => $subject,
+            'html' => $html_body,
+            'text' => $text_body
+        ]);
+
+        if (!$res['ok']) {
+            $msg = $res['error'] ?: ('Webhook HTTP ' . $res['status']);
+            error_log('E-PRO Mail Webhook Error: ' . $msg . ' | ' . $res['body']);
+            return ['sent' => false, 'mode' => 'smtp_error', 'error' => $msg];
+        }
+
+        $json = json_decode($res['body'], true);
+        if (is_array($json) && (isset($json['ok']) && $json['ok'] === false)) {
+            $err = $json['error'] ?? 'Webhook rejected email request';
+            error_log('E-PRO Mail Webhook Rejected: ' . $err);
+            return ['sent' => false, 'mode' => 'smtp_error', 'error' => $err];
+        }
+
+        return ['sent' => true, 'mode' => 'https', 'error' => null];
+    }
+}
+
+if (!function_exists('epro_send_via_brevo')) {
+    function epro_send_via_brevo($to_email, $to_name, $subject, $html_body, $text_body) {
+        $api_key = trim((string)EPRO_BREVO_API_KEY);
+        if ($api_key === '') {
+            return ['sent' => false, 'mode' => 'unconfigured', 'error' => 'Brevo API key empty'];
+        }
+
+        $sender_email = trim((string)(EPRO_SMTP_FROM_EMAIL ?: EPRO_SMTP_USER));
+        if ($sender_email === '' || strtolower($sender_email) === 'your_email@gmail.com') {
+            return ['sent' => false, 'mode' => 'smtp_error', 'error' => 'SMTP_FROM_EMAIL or SMTP_USER must be set for Brevo sender'];
+        }
+
+        $res = epro_http_post_json('https://api.brevo.com/v3/smtp/email', [
+            'sender' => ['name' => (string)EPRO_SMTP_FROM_NAME, 'email' => $sender_email],
+            'to' => [['email' => $to_email, 'name' => $to_name ?: $to_email]],
+            'subject' => $subject,
+            'htmlContent' => $html_body,
+            'textContent' => $text_body
+        ], ['api-key: ' . $api_key]);
+
+        if (!$res['ok']) {
+            $json = json_decode($res['body'], true);
+            $err = $json['message'] ?? ($res['error'] ?: ('Brevo HTTP ' . $res['status']));
+            error_log('E-PRO Brevo Error: ' . $err);
+            return ['sent' => false, 'mode' => 'smtp_error', 'error' => $err];
+        }
+
+        return ['sent' => true, 'mode' => 'https', 'error' => null];
+    }
+}
+
 if (!function_exists('epro_send_verification_email')) {
     function epro_send_verification_email($to_email, $to_name, $otp_code, $purpose) {
         $action_label = ($purpose === 'signup') ? 'Sign Up' : 'Login';
@@ -154,6 +278,13 @@ if (!function_exists('epro_send_verification_email')) {
         $text = "Hi " . ($to_name ?: 'Customer') . ",\n\n"
             . "Your E-PRO Store {$action_label} verification code is: {$otp_code}\n"
             . "This code expires in 10 minutes.\n";
+
+        if (trim((string)EPRO_MAIL_WEBHOOK_URL) !== '') {
+            return epro_send_via_webhook($to_email, $to_name, $subject, $html, $text);
+        }
+        if (trim((string)EPRO_BREVO_API_KEY) !== '') {
+            return epro_send_via_brevo($to_email, $to_name, $subject, $html, $text);
+        }
 
         return epro_smtp_send($to_email, $to_name, $subject, $html, $text);
     }

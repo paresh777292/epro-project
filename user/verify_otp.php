@@ -75,12 +75,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION[$session_key]['last_sent'] = time();
                 $fb = epro_store_otp_feedback($otp_res);
                 $mode = $fb['mail_mode'];
-                if ($mode === 'smtp') {
+                if (in_array($mode, ['smtp', 'https'], true)) {
                     $success = 'A fresh 6-digit verification code has been sent to your email.';
                 } elseif ($mode === 'unconfigured' && $is_local_dev) {
                     $success = 'A fresh 6-digit verification code has been generated below for local testing.';
                 } else {
-                    $error = 'Could not email the verification code. Please check SMTP configuration.';
+                    $error = 'Could not email the verification code. Please check your mail settings.';
                 }
             }
         }
@@ -292,14 +292,19 @@ $subtitle = ($purpose === 'signup')
             <div class="glass-alert-success"><?php echo htmlspecialchars($success); ?></div>
         <?php endif; ?>
 
-        <?php if ($mail_mode === 'smtp'): ?>
+        <?php if (in_array($mail_mode, ['smtp', 'https'], true)): ?>
             <div class="info-box">
                 <i class="fa-solid fa-paper-plane"></i>
                 Verification email sent to <strong><?php echo $masked_email; ?></strong>. Check your Inbox or Spam folder.
             </div>
         <?php elseif ($mail_mode === 'smtp_error'): ?>
             <div class="glass-alert-error">
-                SMTP email delivery failed<?php echo $mail_error ? ': ' . htmlspecialchars($mail_error) : ''; ?>. Configure valid SMTP credentials in <code>includes/mail_secrets.php</code>.
+                Email delivery failed<?php echo $mail_error ? ': ' . htmlspecialchars($mail_error) : ''; ?>.
+                <?php if (!$is_local_dev): ?>
+                    On Render Free tier, outbound SMTP ports (25/465/587) are blocked — set <code>MAIL_WEBHOOK_URL</code> or <code>BREVO_API_KEY</code> in Environment Variables.
+                <?php else: ?>
+                    Check <code>includes/mail_secrets.php</code>.
+                <?php endif; ?>
             </div>
         <?php elseif ($mail_mode === 'unconfigured' && $dev_otp): ?>
             <div class="dev-preview">
