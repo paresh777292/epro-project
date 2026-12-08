@@ -28,4 +28,5 @@ if (!$conn) {
 }
 
 mysqli_set_charset($conn, "utf8mb4");
+epro_bootstrap_database($conn);
 ?>

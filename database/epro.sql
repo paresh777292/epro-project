@@ -164,7 +164,7 @@ ALTER TABLE orders ADD COLUMN subtotal DECIMAL(10,2) DEFAULT 0 AFTER total_amoun
 -- ========== PHASE 5 MIGRATIONS (EMAIL OTP VERIFICATION) ==========
 
 -- 16. Track verified user status
-ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified TINYINT(1) NOT NULL DEFAULT 0 AFTER phone;
+ALTER TABLE users ADD COLUMN is_verified TINYINT(1) NOT NULL DEFAULT 0 AFTER phone;
 
 -- 17. Email OTP Verification Codes (Signup + Login 2FA)
 CREATE TABLE IF NOT EXISTS email_otps (

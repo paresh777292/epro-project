@@ -3,7 +3,8 @@ UPDATE products SET mrp = 4500.00 WHERE name = 'E-Pro Stylish Hoody' AND mrp IS 
 
 INSERT INTO products (name, price, mrp, image, category, is_special)
 SELECT * FROM (
-    SELECT 'E-Pro Mechanical RGB Keyboard' AS name, 2999.00 AS price, 4499.00 AS mrp, 'gaming_keyboard.jpg' AS image, 'Electronics' AS category, 1 AS is_special
+    SELECT 'E-Pro Stylish Hoody' AS name, 3500.00 AS price, 4500.00 AS mrp, 'product2.png' AS image, 'Clothing' AS category, 1 AS is_special
+    UNION ALL SELECT 'E-Pro Mechanical RGB Keyboard', 2999.00, 4499.00, 'gaming_keyboard.jpg', 'Electronics', 1
     UNION ALL SELECT 'E-Pro Titanium AMOLED Smartwatch', 4999.00, 6999.00, 'titanium_smartwatch.jpg', 'Wearables', 1
     UNION ALL SELECT 'E-Pro True Wireless Earbuds', 1999.00, 3499.00, 'wireless_earbuds.jpg', 'Audio', 1
     UNION ALL SELECT 'E-Pro Urban Tech Backpack', 1799.00, 2499.00, 'tech_backpack.jpg', 'Accessories', 0

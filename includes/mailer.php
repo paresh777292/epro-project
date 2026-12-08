@@ -161,22 +161,26 @@ if (!function_exists('epro_send_verification_email')) {
 
 if (!function_exists('epro_ensure_otp_schema')) {
     function epro_ensure_otp_schema($conn) {
-        mysqli_query($conn, "CREATE TABLE IF NOT EXISTS email_otps (
-            id INT(11) NOT NULL AUTO_INCREMENT,
-            email VARCHAR(100) NOT NULL,
-            otp_hash VARCHAR(255) NOT NULL,
-            purpose ENUM('signup', 'login') NOT NULL,
-            attempts INT(11) DEFAULT 0,
-            is_used TINYINT(1) DEFAULT 0,
-            expires_at DATETIME NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            INDEX idx_email_purpose (email, purpose)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        try {
+            mysqli_query($conn, "CREATE TABLE IF NOT EXISTS email_otps (
+                id INT(11) NOT NULL AUTO_INCREMENT,
+                email VARCHAR(100) NOT NULL,
+                otp_hash VARCHAR(255) NOT NULL,
+                purpose ENUM('signup', 'login') NOT NULL,
+                attempts INT(11) DEFAULT 0,
+                is_used TINYINT(1) DEFAULT 0,
+                expires_at DATETIME NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (id),
+                INDEX idx_email_purpose (email, purpose)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
-        $col = mysqli_query($conn, "SHOW COLUMNS FROM users LIKE 'is_verified'");
-        if ($col && mysqli_num_rows($col) === 0) {
-            mysqli_query($conn, "ALTER TABLE users ADD COLUMN is_verified TINYINT(1) NOT NULL DEFAULT 0 AFTER phone");
+            $col = mysqli_query($conn, "SHOW COLUMNS FROM users LIKE 'is_verified'");
+            if ($col && mysqli_num_rows($col) === 0) {
+                mysqli_query($conn, "ALTER TABLE users ADD COLUMN is_verified TINYINT(1) NOT NULL DEFAULT 0");
+            }
+        } catch (\Throwable $e) {
+            error_log('E-PRO OTP schema warning: ' . $e->getMessage());
         }
     }
 }

@@ -138,3 +138,86 @@ if (!function_exists('epro_verify_and_upgrade_password')) {
         return true;
     }
 }
+
+if (!function_exists('epro_ensure_column')) {
+    /**
+     * Add a column to an existing table if missing (MySQL 8.0 & MariaDB safe).
+     */
+    function epro_ensure_column($conn, $table, $column, $definition) {
+        $col_res = mysqli_query($conn, "SHOW COLUMNS FROM `{$table}` LIKE '" . mysqli_real_escape_string($conn, $column) . "'");
+        if ($col_res && mysqli_num_rows($col_res) === 0) {
+            mysqli_query($conn, "ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
+        }
+    }
+}
+
+if (!function_exists('epro_bootstrap_database')) {
+    /**
+     * Auto-apply missing schema columns, OTP table, and section catalog seed once per database
+     * so cloud deployments (e.g. Render + Aiven MySQL) stay in sync without manual SQL imports.
+     */
+    function epro_bootstrap_database($conn) {
+        static $bootstrapped = false;
+        if ($bootstrapped || !$conn) {
+            return;
+        }
+        $bootstrapped = true;
+
+        $migration_key = 'catalog_otp_2026_12_v1';
+
+        try {
+            mysqli_query($conn, "CREATE TABLE IF NOT EXISTS epro_migrations (
+                migration_key VARCHAR(64) NOT NULL,
+                applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (migration_key)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $chk = mysqli_query($conn, "SELECT 1 FROM epro_migrations WHERE migration_key = '{$migration_key}' LIMIT 1");
+            if ($chk && mysqli_num_rows($chk) > 0) {
+                return;
+            }
+
+            $u_tbl = mysqli_query($conn, "SHOW TABLES LIKE 'users'");
+            if ($u_tbl && mysqli_num_rows($u_tbl) > 0) {
+                epro_ensure_column($conn, 'users', 'phone', 'VARCHAR(15) DEFAULT NULL');
+                epro_ensure_column($conn, 'users', 'is_verified', 'TINYINT(1) NOT NULL DEFAULT 0');
+            }
+
+            mysqli_query($conn, "CREATE TABLE IF NOT EXISTS email_otps (
+                id INT(11) NOT NULL AUTO_INCREMENT,
+                email VARCHAR(100) NOT NULL,
+                otp_hash VARCHAR(255) NOT NULL,
+                purpose ENUM('signup', 'login') NOT NULL,
+                attempts INT(11) DEFAULT 0,
+                is_used TINYINT(1) DEFAULT 0,
+                expires_at DATETIME NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (id),
+                INDEX idx_email_purpose (email, purpose)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $p_tbl = mysqli_query($conn, "SHOW TABLES LIKE 'products'");
+            if ($p_tbl && mysqli_num_rows($p_tbl) > 0) {
+                epro_ensure_column($conn, 'products', 'mrp', 'DECIMAL(10,2) DEFAULT NULL');
+                epro_ensure_column($conn, 'products', 'category', "VARCHAR(50) DEFAULT 'General'");
+                epro_ensure_column($conn, 'products', 'is_special', 'INT(1) DEFAULT 0');
+
+                $seed_path = dirname(__DIR__) . '/database/seed_products.sql';
+                if (is_file($seed_path)) {
+                    $seed_sql = file_get_contents($seed_path);
+                    if ($seed_sql && mysqli_multi_query($conn, $seed_sql)) {
+                        do {
+                            if ($r = mysqli_store_result($conn)) {
+                                mysqli_free_result($r);
+                            }
+                        } while (mysqli_more_results($conn) && mysqli_next_result($conn));
+                    }
+                }
+            }
+
+            mysqli_query($conn, "INSERT IGNORE INTO epro_migrations (migration_key) VALUES ('{$migration_key}')");
+        } catch (\Throwable $e) {
+            error_log('E-PRO DB bootstrap warning: ' . $e->getMessage());
+        }
+    }
+}
