@@ -144,9 +144,13 @@ if (!function_exists('epro_ensure_column')) {
      * Add a column to an existing table if missing (MySQL 8.0 & MariaDB safe).
      */
     function epro_ensure_column($conn, $table, $column, $definition) {
-        $col_res = mysqli_query($conn, "SHOW COLUMNS FROM `{$table}` LIKE '" . mysqli_real_escape_string($conn, $column) . "'");
-        if ($col_res && mysqli_num_rows($col_res) === 0) {
-            mysqli_query($conn, "ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
+        try {
+            $col_res = mysqli_query($conn, "SHOW COLUMNS FROM `{$table}` LIKE '" . mysqli_real_escape_string($conn, $column) . "'");
+            if ($col_res && mysqli_num_rows($col_res) === 0) {
+                mysqli_query($conn, "ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
+            }
+        } catch (\Throwable $e) {
+            error_log("E-PRO column sync warning ({$table}.{$column}): " . $e->getMessage());
         }
     }
 }
@@ -181,7 +185,7 @@ if (!function_exists('epro_bootstrap_database')) {
         }
         $bootstrapped = true;
 
-        $migration_key = 'full_schema_sync_2026_12_v2';
+        $migration_key = 'full_schema_sync_2026_12_v3';
 
         try {
             mysqli_query($conn, "CREATE TABLE IF NOT EXISTS epro_migrations (
@@ -338,16 +342,42 @@ if (!function_exists('epro_bootstrap_database')) {
 
             $column_map = [
                 'users' => [
+                    'name' => "VARCHAR(100) NOT NULL DEFAULT ''",
+                    'email' => "VARCHAR(100) NOT NULL DEFAULT ''",
                     'phone' => 'VARCHAR(15) DEFAULT NULL',
                     'is_verified' => 'TINYINT(1) NOT NULL DEFAULT 0',
+                    'password' => "VARCHAR(255) NOT NULL DEFAULT ''",
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'admin' => [
+                    'username' => "VARCHAR(50) NOT NULL DEFAULT ''",
+                    'password' => "VARCHAR(255) NOT NULL DEFAULT ''",
                 ],
                 'products' => [
+                    'name' => "VARCHAR(150) NOT NULL DEFAULT ''",
+                    'price' => 'DECIMAL(10,2) NOT NULL DEFAULT 0',
                     'mrp' => 'DECIMAL(10,2) DEFAULT NULL',
+                    'image' => 'VARCHAR(255) DEFAULT NULL',
                     'category' => "VARCHAR(50) DEFAULT 'General'",
                     'is_special' => 'INT(1) DEFAULT 0',
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'cart' => [
+                    'user_id' => 'INT(11) DEFAULT NULL',
+                    'product_id' => 'INT(11) DEFAULT NULL',
+                    'quantity' => 'INT(11) DEFAULT 1',
+                    'added_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'feedback' => [
+                    'user_name' => 'VARCHAR(100) DEFAULT NULL',
+                    'message' => 'TEXT DEFAULT NULL',
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
                 ],
                 'orders' => [
+                    'user_id' => 'INT(11) DEFAULT NULL',
+                    'total_amount' => 'DECIMAL(10,2) DEFAULT NULL',
                     'subtotal' => 'DECIMAL(10,2) DEFAULT 0',
+                    'payment_status' => "VARCHAR(50) DEFAULT 'Pending'",
                     'coupon_code' => 'VARCHAR(50) DEFAULT NULL',
                     'discount_amount' => 'DECIMAL(10,2) DEFAULT 0',
                     'tax_amount' => 'DECIMAL(10,2) DEFAULT 0',
@@ -355,6 +385,51 @@ if (!function_exists('epro_bootstrap_database')) {
                     'payment_method' => "VARCHAR(50) DEFAULT 'UPI'",
                     'order_status' => "VARCHAR(50) DEFAULT 'pending'",
                     'delivery_address' => 'TEXT DEFAULT NULL',
+                    'order_date' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'order_items' => [
+                    'order_id' => 'INT(11) NOT NULL DEFAULT 0',
+                    'product_id' => 'INT(11) NOT NULL DEFAULT 0',
+                    'product_name' => "VARCHAR(150) NOT NULL DEFAULT ''",
+                    'product_price' => 'DECIMAL(10,2) NOT NULL DEFAULT 0',
+                    'quantity' => 'INT(11) NOT NULL DEFAULT 1',
+                    'subtotal' => 'DECIMAL(10,2) NOT NULL DEFAULT 0',
+                ],
+                'product_reactions' => [
+                    'product_id' => 'INT(11) NOT NULL DEFAULT 0',
+                    'user_id' => 'INT(11) DEFAULT NULL',
+                    'user_ip' => 'VARCHAR(45) DEFAULT NULL',
+                    'reaction_type' => "ENUM('like', 'wishlist') DEFAULT 'wishlist'",
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'product_reviews' => [
+                    'product_id' => 'INT(11) NOT NULL DEFAULT 0',
+                    'user_name' => "VARCHAR(100) NOT NULL DEFAULT ''",
+                    'email' => 'VARCHAR(100) DEFAULT NULL',
+                    'rating' => 'INT(1) NOT NULL DEFAULT 5',
+                    'review_text' => 'TEXT DEFAULT NULL',
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'coupons' => [
+                    'code' => "VARCHAR(50) NOT NULL DEFAULT ''",
+                    'discount_type' => "ENUM('percent', 'fixed') NOT NULL DEFAULT 'percent'",
+                    'discount_value' => 'DECIMAL(10,2) NOT NULL DEFAULT 0',
+                    'min_order' => 'DECIMAL(10,2) DEFAULT 0',
+                    'max_discount' => 'DECIMAL(10,2) DEFAULT NULL',
+                    'usage_limit' => 'INT(11) DEFAULT NULL',
+                    'usage_count' => 'INT(11) DEFAULT 0',
+                    'expiry_date' => "DATETIME NOT NULL DEFAULT '2030-12-31 23:59:59'",
+                    'status' => "ENUM('active', 'inactive') DEFAULT 'active'",
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
+                ],
+                'email_otps' => [
+                    'email' => "VARCHAR(100) NOT NULL DEFAULT ''",
+                    'otp_hash' => "VARCHAR(255) NOT NULL DEFAULT ''",
+                    'purpose' => "ENUM('signup', 'login') NOT NULL DEFAULT 'login'",
+                    'attempts' => 'INT(11) DEFAULT 0',
+                    'is_used' => 'TINYINT(1) DEFAULT 0',
+                    'expires_at' => 'DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP',
+                    'created_at' => 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP',
                 ],
             ];
 
