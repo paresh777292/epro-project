@@ -147,6 +147,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $target = 'products.php';
                     }
                     session_regenerate_id(true);
+                    if (!empty($pending['remember'])) {
+                        $cookie_params = session_get_cookie_params();
+                        setcookie(session_name(), session_id(), [
+                            'expires' => time() + (60 * 60 * 24 * 30),
+                            'path' => $cookie_params['path'] ?: '/',
+                            'domain' => $cookie_params['domain'] ?: '',
+                            'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+                            'httponly' => true,
+                            'samesite' => 'Lax'
+                        ]);
+                    }
                     $_SESSION['user_id'] = $uid;
                     $_SESSION['user_name'] = $name;
                     $_SESSION['user_email'] = $email;
