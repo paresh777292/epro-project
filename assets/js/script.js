@@ -55,7 +55,37 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // 5. Cursor-following spotlight on dark glass cards
+    document.querySelectorAll(".glass-card, .glass-product-card, .product-card, .folder-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--x", (e.clientX - r.left) + "px");
+            card.style.setProperty("--y", (e.clientY - r.top) + "px");
+        });
+    });
+
+    // 6. Image skeleton shimmer cleanup once loaded
+    document.querySelectorAll(".img-wrap img, .glass-img-stage img, .product-image").forEach((img) => {
+        const container = img.closest(".img-wrap, .glass-img-stage, .product-image-wrapper");
+        if (!container) return;
+        if (img.complete && img.naturalWidth > 0) {
+            container.classList.remove("skeleton");
+        } else {
+            container.classList.add("skeleton");
+            img.addEventListener("load", () => container.classList.remove("skeleton"), { once: true });
+            img.addEventListener("error", () => container.classList.remove("skeleton"), { once: true });
+        }
+    });
 });
+
+window.eproBumpCartBadge = function () {
+    document.querySelectorAll(".cart-badge, .badge-count").forEach((el) => {
+        el.classList.remove("bump");
+        void el.offsetWidth;
+        el.classList.add("bump");
+    });
+};
 
 /**
  * 5. Interactive Product Image & Variant Switcher

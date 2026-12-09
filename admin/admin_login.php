@@ -91,18 +91,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             height: 64px;
             margin: 0 auto 16px auto;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.2), rgba(129, 140, 248, 0.2));
+            border: 1px solid rgba(129, 140, 248, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 26px;
-            color: #38bdf8;
+            color: #818cf8;
         }
         .login-card h2 {
             margin-bottom: 6px;
             font-size: 24px;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -114,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         .input-group { margin-bottom: 16px; text-align: left; }
         .input-group label { display: block; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
         .back-link { display: inline-block; margin-top: 18px; text-decoration: none; color: #94a3b8; font-size: 13px; }
-        .back-link:hover { color: #38bdf8; }
+        .back-link:hover { color: #818cf8; }
     </style>
 </head>
 <body class="glass-page">

@@ -213,8 +213,8 @@ if (isset($conn) && $conn) {
     gap: 7px;
     padding: 8px 13px;
     border-radius: 10px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.32);
     color: #e0f2fe;
     font-size: 13px;
     font-weight: 600;
@@ -224,8 +224,8 @@ if (isset($conn) && $conn) {
 }
 
 .epro-menu-trigger:hover {
-    background: rgba(56, 189, 248, 0.25);
-    border-color: #38bdf8;
+    background: rgba(129, 140, 248, 0.25);
+    border-color: #818cf8;
     color: #ffffff;
     transform: translateY(-1px);
 }
@@ -254,10 +254,10 @@ if (isset($conn) && $conn) {
     width: 340px;
     max-width: 88vw;
     height: 100vh;
-    background: linear-gradient(160deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.94) 100%);
+    background: linear-gradient(160deg, rgba(12, 12, 16, 0.96) 0%, rgba(24, 24, 27, 0.94) 100%);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(56, 189, 248, 0.25);
+    border-right: 1px solid rgba(129, 140, 248, 0.25);
     box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55);
     z-index: 9999;
     transform: translateX(-100%);
@@ -276,7 +276,7 @@ if (isset($conn) && $conn) {
     align-items: center;
     justify-content: space-between;
     padding: 18px 18px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.16));
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.18), rgba(99, 102, 241, 0.16));
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -293,7 +293,7 @@ if (isset($conn) && $conn) {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    background: linear-gradient(135deg, #818cf8, #6366f1);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -327,7 +327,7 @@ if (isset($conn) && $conn) {
     height: 34px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(15, 23, 42, 0.5);
+    background: rgba(12, 12, 16, 0.5);
     color: #cbd5e1;
     cursor: pointer;
     display: flex;
@@ -338,8 +338,8 @@ if (isset($conn) && $conn) {
 
 .epro-left-close:hover {
     color: #ffffff;
-    border-color: #38bdf8;
-    background: rgba(56, 189, 248, 0.2);
+    border-color: #818cf8;
+    background: rgba(129, 140, 248, 0.2);
 }
 
 .epro-left-body {
@@ -362,7 +362,7 @@ if (isset($conn) && $conn) {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.9px;
-    color: #38bdf8;
+    color: #818cf8;
     padding: 4px 10px 8px 10px;
 }
 
@@ -380,7 +380,7 @@ if (isset($conn) && $conn) {
 }
 
 .epro-left-link:hover {
-    background: rgba(56, 189, 248, 0.14);
+    background: rgba(129, 140, 248, 0.14);
     color: #ffffff;
 }
 
@@ -393,7 +393,7 @@ if (isset($conn) && $conn) {
 .epro-left-link-inner i {
     width: 18px;
     text-align: center;
-    color: #38bdf8;
+    color: #818cf8;
 }
 
 .epro-left-arrow {
@@ -402,9 +402,9 @@ if (isset($conn) && $conn) {
 }
 
 .epro-left-pill {
-    background: rgba(56, 189, 248, 0.2);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #38bdf8;
+    background: rgba(129, 140, 248, 0.2);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: #818cf8;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
@@ -429,7 +429,7 @@ if (isset($conn) && $conn) {
     gap: 10px;
     padding: 8px;
     border-radius: 10px;
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(12, 12, 16, 0.65);
     border: 1px solid rgba(255, 255, 255, 0.07);
     text-decoration: none;
     color: #f8fafc;
@@ -437,7 +437,7 @@ if (isset($conn) && $conn) {
 }
 
 .epro-left-rec-item:hover {
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(129, 140, 248, 0.45);
     transform: translateX(3px);
 }
 
@@ -446,7 +446,7 @@ if (isset($conn) && $conn) {
     height: 42px;
     border-radius: 8px;
     object-fit: cover;
-    background: #0f172a;
+    background: #09090b;
     flex-shrink: 0;
 }
 

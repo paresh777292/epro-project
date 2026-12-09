@@ -80,8 +80,8 @@ $drawer_base = epro_base_url();
     top: 0;
     width: 400px;
     height: 100vh;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border-left: 1px solid rgba(56, 189, 248, 0.2);
+    background: linear-gradient(135deg, #09090b 0%, #18181b 100%);
+    border-left: 1px solid rgba(129, 140, 248, 0.2);
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
     z-index: 9998;
     transform: translateX(100%);
@@ -101,14 +101,14 @@ $drawer_base = epro_base_url();
     justify-content: space-between;
     align-items: center;
     padding: 22px 20px;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-    background: rgba(56, 189, 248, 0.04);
+    border-bottom: 1px solid rgba(129, 140, 248, 0.15);
+    background: rgba(129, 140, 248, 0.04);
 }
 
 .cart-drawer-header h2 {
     margin: 0;
     font-size: 20px;
-    color: #38bdf8;
+    color: #818cf8;
     font-weight: 700;
 }
 
@@ -128,8 +128,8 @@ $drawer_base = epro_base_url();
 }
 
 .cart-drawer-close:hover {
-    background: rgba(56, 189, 248, 0.1);
-    color: #38bdf8;
+    background: rgba(129, 140, 248, 0.1);
+    color: #818cf8;
 }
 
 /* Drawer Content */
@@ -148,7 +148,7 @@ $drawer_base = epro_base_url();
 }
 
 .cart-drawer-content::-webkit-scrollbar-thumb {
-    background: rgba(56, 189, 248, 0.25);
+    background: rgba(129, 140, 248, 0.25);
     border-radius: 3px;
 }
 
@@ -165,7 +165,7 @@ $drawer_base = epro_base_url();
 
 .cart-empty i {
     font-size: 54px;
-    color: rgba(56, 189, 248, 0.3);
+    color: rgba(129, 140, 248, 0.3);
     margin-bottom: 14px;
 }
 
@@ -189,8 +189,8 @@ $drawer_base = epro_base_url();
 .spinner {
     width: 36px;
     height: 36px;
-    border: 3px solid rgba(56, 189, 248, 0.15);
-    border-top: 3px solid #38bdf8;
+    border: 3px solid rgba(129, 140, 248, 0.15);
+    border-top: 3px solid #818cf8;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
     margin-bottom: 14px;
@@ -206,7 +206,7 @@ $drawer_base = epro_base_url();
     align-items: center;
     gap: 14px;
     padding: 12px 14px;
-    background: rgba(30, 41, 59, 0.6);
+    background: rgba(24, 24, 27, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     margin-bottom: 12px;
@@ -223,7 +223,7 @@ $drawer_base = epro_base_url();
     height: 60px;
     border-radius: 8px;
     object-fit: cover;
-    background: #0f172a;
+    background: #09090b;
     flex-shrink: 0;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -245,7 +245,7 @@ $drawer_base = epro_base_url();
 
 .cart-item-price {
     font-size: 13px;
-    color: #38bdf8;
+    color: #818cf8;
     font-weight: 700;
     margin-bottom: 8px;
 }
@@ -257,9 +257,9 @@ $drawer_base = epro_base_url();
 }
 
 .qty-btn {
-    background: #0f172a;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: #38bdf8;
+    background: #09090b;
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    color: #818cf8;
     width: 24px;
     height: 24px;
     border-radius: 6px;
@@ -272,8 +272,8 @@ $drawer_base = epro_base_url();
 }
 
 .qty-btn:hover {
-    background: #38bdf8;
-    color: #0f172a;
+    background: #818cf8;
+    color: #09090b;
 }
 
 .qty-display {
@@ -303,8 +303,8 @@ $drawer_base = epro_base_url();
 /* Drawer Footer */
 .cart-drawer-footer {
     padding: 18px 20px;
-    border-top: 1px solid rgba(56, 189, 248, 0.15);
-    background: rgba(15, 23, 42, 0.4);
+    border-top: 1px solid rgba(129, 140, 248, 0.15);
+    background: rgba(12, 12, 16, 0.4);
 }
 
 .cart-subtotal {
@@ -321,8 +321,8 @@ $drawer_base = epro_base_url();
 .coupon-section {
     margin-bottom: 14px;
     padding: 10px;
-    background: rgba(30, 41, 59, 0.5);
-    border: 1px solid rgba(56, 189, 248, 0.15);
+    background: rgba(24, 24, 27, 0.5);
+    border: 1px solid rgba(129, 140, 248, 0.15);
     border-radius: 8px;
 }
 
@@ -334,8 +334,8 @@ $drawer_base = epro_base_url();
 .coupon-input {
     flex: 1;
     padding: 7px 12px;
-    background: #0f172a;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: #09090b;
+    border: 1px solid rgba(129, 140, 248, 0.3);
     border-radius: 6px;
     color: #e2e8f0;
     font-size: 12px;
@@ -343,14 +343,14 @@ $drawer_base = epro_base_url();
 }
 
 .coupon-input:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+    border-color: #818cf8;
+    box-shadow: 0 0 8px rgba(129, 140, 248, 0.3);
 }
 
 .coupon-apply-btn {
     padding: 7px 14px;
-    background: #38bdf8;
-    color: #0f172a;
+    background: #818cf8;
+    color: #09090b;
     border: none;
     border-radius: 6px;
     font-size: 12px;
@@ -360,7 +360,7 @@ $drawer_base = epro_base_url();
 }
 
 .coupon-apply-btn:hover {
-    background: #0284c7;
+    background: #4f46e5;
     color: white;
 }
 
@@ -417,14 +417,14 @@ $drawer_base = epro_base_url();
     display: flex;
     justify-content: space-between;
     font-size: 16px;
-    color: #38bdf8;
+    color: #818cf8;
     font-weight: 700;
 }
 
 .btn-checkout {
     width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    background: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%);
     color: white;
     border: none;
     border-radius: 10px;
@@ -432,12 +432,12 @@ $drawer_base = epro_base_url();
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 15px rgba(129, 140, 248, 0.35);
 }
 
 .btn-checkout:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+    box-shadow: 0 6px 20px rgba(129, 140, 248, 0.5);
 }
 
 /* Overlay Backdrop */

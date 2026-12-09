@@ -42,7 +42,7 @@ $result = mysqli_query($conn, "SELECT * FROM feedback ORDER BY id DESC");
         }
         .reviews-heading {
             text-align: center;
-            color: #38bdf8;
+            color: #818cf8;
             font-size: 20px;
             margin-bottom: 18px;
         }
@@ -53,9 +53,9 @@ $result = mysqli_query($conn, "SELECT * FROM feedback ORDER BY id DESC");
         }
         .review-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.4);
+            border-color: rgba(129, 140, 248, 0.4);
         }
-        .review-card b { color: #38bdf8; font-size: 15px; }
+        .review-card b { color: #818cf8; font-size: 15px; }
         .review-card p { margin-top: 6px; color: #cbd5e1; line-height: 1.6; font-size: 14px; }
     </style>
 </head>

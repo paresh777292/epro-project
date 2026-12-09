@@ -44,7 +44,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #09090b 100%);
             min-height: 100vh;
             color: #f8fafc;
             padding: 35px 20px;
@@ -57,7 +57,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
 
         /* Glassmorphism Header Bar */
         .header-bar {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(24, 24, 27, 0.7);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
@@ -72,7 +72,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
         .title-area h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-fill-color: transparent;
             display: flex;
@@ -125,7 +125,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
 
         /* Glassmorphism Table Container */
         .table-card {
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(24, 24, 27, 0.6);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
@@ -140,7 +140,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
         }
 
         thead {
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(12, 12, 16, 0.7);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -181,7 +181,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
             border-radius: 10px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(12, 12, 16, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -200,9 +200,9 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
 
         .category-badge {
             display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(129, 140, 248, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(129, 140, 248, 0.3);
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 12px;
@@ -241,7 +241,7 @@ $total_count = ($result) ? mysqli_num_rows($result) : 0;
         }
         .btn-edit-action:hover {
             background: #fbbf24;
-            color: #0f172a;
+            color: #09090b;
             transform: translateY(-2px);
         }
 

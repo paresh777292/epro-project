@@ -265,11 +265,11 @@ if (!function_exists('epro_send_verification_email')) {
         $safe_code = htmlspecialchars($otp_code);
 
         $html = "
-        <div style='font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#0f172a;color:#f8fafc;border-radius:14px;border:1px solid #38bdf8;'>
-            <h2 style='color:#38bdf8;margin-top:0;'>E-PRO Store Verification</h2>
+        <div style='font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#09090b;color:#f8fafc;border-radius:14px;border:1px solid #818cf8;'>
+            <h2 style='color:#818cf8;margin-top:0;'>E-PRO Store Verification</h2>
             <p>Hi {$safe_name},</p>
             <p>Use the verification code below to complete your <strong>{$action_label}</strong>:</p>
-            <div style='font-size:32px;font-weight:bold;letter-spacing:8px;text-align:center;padding:16px;margin:20px 0;background:#1e293b;color:#34d399;border-radius:10px;border:1px dashed #38bdf8;'>
+            <div style='font-size:32px;font-weight:bold;letter-spacing:8px;text-align:center;padding:16px;margin:20px 0;background:#18181b;color:#34d399;border-radius:10px;border:1px dashed #818cf8;'>
                 {$safe_code}
             </div>
             <p style='color:#94a3b8;font-size:13px;'>This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>

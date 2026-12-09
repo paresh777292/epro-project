@@ -116,7 +116,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         .order-filter-pill {
             padding: 8px 16px;
             border-radius: 999px;
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(24, 24, 27, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #cbd5e1;
             text-decoration: none;
@@ -125,9 +125,9 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             transition: all 0.2s ease;
         }
         .order-filter-pill:hover, .order-filter-pill.active {
-            background: rgba(56, 189, 248, 0.2);
-            border-color: #38bdf8;
-            color: #38bdf8;
+            background: rgba(129, 140, 248, 0.2);
+            border-color: #818cf8;
+            color: #818cf8;
         }
         .btn-cancel {
             background: rgba(244, 63, 94, 0.16);
@@ -144,14 +144,6 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             box-sizing: border-box;
         }
 
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1a1f36 100%);
-            color: #e2e8f0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            min-height: 100vh;
-            padding: 0;
-        }
-
         .container {
             max-width: 1200px;
             margin: 28px auto;
@@ -164,7 +156,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 
         .header h1 {
             font-size: 32px;
-            color: #38bdf8;
+            color: #818cf8;
             margin-bottom: 8px;
             display: flex;
             align-items: center;
@@ -172,7 +164,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .header p {
-            color: #94a3b8;
+            color: #cbd5e1;
             font-size: 14px;
         }
 
@@ -183,8 +175,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .order-card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #38bdf825;
+            background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+            border: 1px solid #818cf825;
             border-radius: 16px;
             padding: 24px;
             backdrop-filter: blur(10px);
@@ -192,8 +184,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .order-card:hover {
-            border-color: #38bdf8;
-            box-shadow: 0 8px 32px rgba(56, 189, 248, 0.1);
+            border-color: #818cf8;
+            box-shadow: 0 8px 32px rgba(129, 140, 248, 0.1);
         }
 
         .order-header {
@@ -201,7 +193,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             grid-template-columns: 1fr 1fr 1fr;
             gap: 20px;
             padding-bottom: 20px;
-            border-bottom: 1px solid #38bdf825;
+            border-bottom: 1px solid #818cf825;
             margin-bottom: 20px;
         }
 
@@ -227,15 +219,15 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 
         .order-value.amount {
             font-size: 20px;
-            color: #38bdf8;
+            color: #818cf8;
         }
 
         .order-value.status {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
+            background: rgba(129, 140, 248, 0.15);
+            color: #818cf8;
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 13px;
@@ -262,7 +254,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             left: 0;
             right: 0;
             height: 2px;
-            background: #38bdf825;
+            background: #818cf825;
             z-index: 0;
         }
 
@@ -280,8 +272,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: #1e293b;
-            border: 2px solid #38bdf825;
+            background: #18181b;
+            border: 2px solid #818cf825;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -291,16 +283,16 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .timeline-stage.active .timeline-dot {
-            background: #38bdf8;
-            border-color: #38bdf8;
-            color: #0f172a;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+            background: #818cf8;
+            border-color: #818cf8;
+            color: #09090b;
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.5);
         }
 
         .timeline-stage.completed .timeline-dot {
             background: #34d399;
             border-color: #34d399;
-            color: #0f172a;
+            color: #09090b;
         }
 
         .timeline-label {
@@ -340,8 +332,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .items-list {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid #38bdf825;
+            background: rgba(12, 12, 16, 0.6);
+            border: 1px solid #818cf825;
             border-radius: 8px;
             padding: 12px;
             display: flex;
@@ -353,8 +345,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #38bdf840;
+            background: rgba(129, 140, 248, 0.1);
+            border: 1px solid #818cf840;
             padding: 8px 12px;
             border-radius: 6px;
             font-size: 12px;
@@ -363,8 +355,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .item-badge .qty {
-            background: #38bdf8;
-            color: #0f172a;
+            background: #818cf8;
+            color: #09090b;
             padding: 2px 8px;
             border-radius: 4px;
             font-weight: 600;
@@ -373,8 +365,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
 
         /* Price Section */
         .price-section {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid #38bdf825;
+            background: rgba(12, 12, 16, 0.6);
+            border: 1px solid #818cf825;
             border-radius: 8px;
             padding: 12px;
             display: grid;
@@ -400,12 +392,12 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .price-row.total {
-            border-top: 1px solid #38bdf825;
+            border-top: 1px solid #818cf825;
             padding-top: 8px;
             margin-top: 8px;
             font-size: 15px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #818cf8;
         }
 
         .price-row.discount {
@@ -435,39 +427,39 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
+            background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+            color: #09090b;
             flex: 1;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            box-shadow: 0 4px 12px rgba(129, 140, 248, 0.3);
         }
 
         .btn-secondary {
             background: transparent;
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
+            border: 1px solid #818cf8;
+            color: #818cf8;
             flex: 1;
         }
 
         .btn-secondary:hover {
-            background: #38bdf815;
+            background: #818cf815;
         }
 
         /* Empty State */
         .empty-state {
             text-align: center;
             padding: 60px 20px;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px dashed #38bdf825;
+            background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+            border: 1px dashed #818cf825;
             border-radius: 16px;
         }
 
         .empty-state i {
             font-size: 64px;
-            color: #38bdf840;
+            color: #818cf840;
             margin-bottom: 16px;
         }
 
@@ -486,8 +478,8 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         .empty-state a {
             display: inline-block;
             padding: 10px 24px;
-            background: #38bdf8;
-            color: #0f172a;
+            background: #818cf8;
+            color: #09090b;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
@@ -495,7 +487,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
 
         .empty-state a:hover {
-            background: #0284c7;
+            background: #4f46e5;
             transform: translateY(-2px);
         }
 
@@ -518,7 +510,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
                 bottom: 0;
                 width: 2px;
                 height: auto;
-                background: #38bdf825;
+                background: #818cf825;
             }
 
             .timeline-stage {
@@ -532,7 +524,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
         }
     </style>
 </head>
-<body>
+<body class="glass-page">
     <nav class="glass-navbar">
         <div class="epro-nav-brand-group">
             <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">
@@ -642,7 +634,7 @@ $timeline_stages = ['pending', 'confirmed', 'shipped', 'delivered'];
                                     while ($item = $items_result->fetch_assoc()):
                                 ?>
                                     <div class="item-badge">
-                                        <i class="fas fa-cube" style="color: #38bdf8;"></i>
+                                        <i class="fas fa-cube" style="color: #818cf8;"></i>
                                         <span><?php echo htmlspecialchars($item['product_name']); ?></span>
                                         <span class="qty">x<?php echo intval($item['quantity']); ?></span>
                                     </div>

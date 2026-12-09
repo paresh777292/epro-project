@@ -39,17 +39,9 @@ if (isset($conn) && $conn) {
     <!-- Google Fonts & Font Awesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior: smooth; }
-        
-        body {
-            background-color: #0b0f19;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.14) 0%, transparent 40%);
-            min-height: 100vh;
-            color: #f8fafc;
-        }
 
         /* Frosted Navbar */
         .navbar {
@@ -57,17 +49,17 @@ if (isset($conn) && $conn) {
             justify-content: space-between;
             align-items: center;
             padding: 18px 40px;
-            background: rgba(30, 41, 59, 0.65);
+            background: rgba(24, 24, 27, 0.65);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .logo { font-size: 22px; font-weight: 700; color: #38bdf8; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo { font-size: 22px; font-weight: 700; color: #818cf8; text-decoration: none; display: flex; align-items: center; gap: 8px; }
         .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
-        .nav-links a:hover { color: #38bdf8; }
+        .nav-links a:hover { color: #818cf8; }
 
         .cart-badge {
             position: relative;
@@ -79,12 +71,12 @@ if (isset($conn) && $conn) {
             position: absolute;
             top: -8px;
             right: -10px;
-            background: #f43f5e;
-            color: white;
+            background: linear-gradient(135deg, #d97706, #fbbf24);
+            color: #09090b;
             border-radius: 50%;
             padding: 2px 6px;
             font-size: 10px;
-            font-weight: bold;
+            font-weight: 700;
         }
 
         .user-avatar-badge {
@@ -109,20 +101,43 @@ if (isset($conn) && $conn) {
         /* Hero Banner */
         .hero {
             text-align: center;
-            padding: 70px 20px 40px 20px;
-            max-width: 850px;
-            margin: auto;
+            padding: 46px 28px;
+            max-width: 960px;
+            margin: 34px auto 10px auto;
+        }
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.14);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            color: #818cf8;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
         .hero h1 {
             font-size: 42px;
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 14px;
-            background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8, #6366f1, #a5b4fc);
+            background-size: 200% auto;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: eproShine 6s linear infinite;
         }
-        .hero p { color: #94a3b8; font-size: 16px; margin-bottom: 25px; }
+        .hero p { color: #cbd5e1; font-size: 16px; margin-bottom: 26px; max-width: 660px; margin-left: auto; margin-right: auto; }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
 
         .container { max-width: 1200px; margin: auto; padding: 0 20px; }
         
@@ -137,7 +152,7 @@ if (isset($conn) && $conn) {
         .section-header h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -154,8 +169,9 @@ if (isset($conn) && $conn) {
         }
 
         .folder-card {
-            background: rgba(30, 41, 59, 0.55);
-            backdrop-filter: blur(14px);
+            background: rgba(24, 24, 27, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 18px;
             padding: 24px;
@@ -165,9 +181,20 @@ if (isset($conn) && $conn) {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
             position: relative;
             overflow: hidden;
+        }
+
+        .folder-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(129, 140, 248, 0.14), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .folder-card::before {
@@ -177,19 +204,20 @@ if (isset($conn) && $conn) {
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             opacity: 0;
             transition: opacity 0.3s ease;
         }
 
         .folder-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-            background: rgba(30, 41, 59, 0.75);
+            transform: translateY(-8px);
+            border-color: rgba(129, 140, 248, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(129, 140, 248, 0.18);
+            background: rgba(24, 24, 27, 0.72);
         }
 
-        .folder-card:hover::before {
+        .folder-card:hover::before,
+        .folder-card:hover::after {
             opacity: 1;
         }
 
@@ -197,7 +225,7 @@ if (isset($conn) && $conn) {
         .avatar-stage {
             width: 100%;
             height: 180px;
-            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.8) 0%, rgba(11, 15, 25, 0.95) 100%);
+            background: radial-gradient(circle at center, rgba(12, 12, 16, 0.8) 0%, rgba(11, 15, 25, 0.95) 100%);
             border-radius: 14px;
             margin-bottom: 18px;
             display: flex;
@@ -265,8 +293,8 @@ if (isset($conn) && $conn) {
         }
 
         /* Custom Colors per Category */
-        .theme-1 .aura-glow { background: rgba(56, 189, 248, 0.45); }
-        .theme-1 .animated-avatar { color: #38bdf8; text-shadow: 0 0 25px rgba(56, 189, 248, 0.6); }
+        .theme-1 .aura-glow { background: rgba(129, 140, 248, 0.45); }
+        .theme-1 .animated-avatar { color: #818cf8; text-shadow: 0 0 25px rgba(129, 140, 248, 0.6); }
 
         .theme-2 .aura-glow { background: rgba(168, 85, 247, 0.45); }
         .theme-2 .animated-avatar { color: #c084fc; text-shadow: 0 0 25px rgba(168, 85, 247, 0.6); }
@@ -274,13 +302,13 @@ if (isset($conn) && $conn) {
         .theme-3 .aura-glow { background: rgba(52, 211, 153, 0.45); }
         .theme-3 .animated-avatar { color: #34d399; text-shadow: 0 0 25px rgba(52, 211, 153, 0.6); }
 
-        .theme-4 .aura-glow { background: rgba(244, 114, 182, 0.45); }
-        .theme-4 .animated-avatar { color: #f472b6; text-shadow: 0 0 25px rgba(244, 114, 182, 0.6); }
+        .theme-4 .aura-glow { background: rgba(251, 191, 36, 0.4); }
+        .theme-4 .animated-avatar { color: #fbbf24; text-shadow: 0 0 25px rgba(251, 191, 36, 0.55); }
 
         /* Card Text & Action Button */
         .folder-tag {
             font-size: 11px;
-            color: #38bdf8;
+            color: #818cf8;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -296,14 +324,14 @@ if (isset($conn) && $conn) {
 
         .folder-subtitle {
             font-size: 13px;
-            color: #94a3b8;
+            color: #cbd5e1;
             margin-bottom: 18px;
         }
 
         .folder-btn {
             width: 100%;
             padding: 11px;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             color: white;
             border-radius: 10px;
             font-size: 13px;
@@ -312,17 +340,17 @@ if (isset($conn) && $conn) {
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 4px 15px rgba(129, 140, 248, 0.25);
             transition: all 0.2s ease;
         }
 
         .folder-card:hover .folder-btn {
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+            box-shadow: 0 6px 20px rgba(129, 140, 248, 0.45);
         }
 
         /* About Section */
         .section-card {
-            background: rgba(30, 41, 59, 0.55);
+            background: rgba(24, 24, 27, 0.55);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 18px;
@@ -333,7 +361,7 @@ if (isset($conn) && $conn) {
         .section-card h2 {
             font-size: 24px;
             margin-bottom: 12px;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -347,7 +375,7 @@ if (isset($conn) && $conn) {
         }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
 <!-- Navigation Bar -->
 <nav class="navbar">
@@ -358,7 +386,7 @@ if (isset($conn) && $conn) {
         <a href="index.php" class="logo"><i class="fa-solid fa-bolt"></i> E-PRO</a>
     </div>
     <div class="nav-links">
-        <a href="index.php" style="color:#38bdf8;">Home</a>
+        <a href="index.php" class="active" style="color:#818cf8;">Home</a>
         <a href="#about">About</a>
         <a href="user/products.php">Products</a>
         <a href="user/wishlist.php">Wishlist</a>
@@ -385,27 +413,34 @@ if (isset($conn) && $conn) {
                 <a href="logout.php" style="color:#f43f5e; font-size:13px;" title="Logout"><i class="fa-solid fa-power-off"></i></a>
             </div>
         <?php else: ?>
-            <a href="user/login.php" style="color:#38bdf8; font-weight:600;">Login</a>
-            <a href="user/signup.php" style="background:#0284c7; color:white; padding:8px 16px; border-radius:8px; font-weight:600;">Sign Up</a>
+            <a href="user/login.php" class="btn-ghost" style="padding:8px 16px; border-radius:10px;">Login</a>
+            <a href="user/signup.php" class="btn-primary" style="padding:8px 18px; border-radius:10px;">Sign Up</a>
         <?php endif; ?>
     </div>
 </nav>
 
-<!-- Hero Section -->
-<div class="hero">
-    <h1>Explore Our Curated Collections</h1>
-    <p>Select any product collection box below to browse all gallery variants & available stock.</p>
+<!-- Hero Banner -->
+<div class="container">
+    <div class="glass-card hero reveal">
+        <div class="hero-kicker"><i class="fa-solid fa-sparkles"></i> Next-Gen Tech &amp; Lifestyle Store</div>
+        <h1>Explore Our Curated Collections</h1>
+        <p>Discover smart wearables, premium audio, urban apparel, footwear, and everyday gear in one frosted-glass experience.</p>
+        <div class="hero-actions">
+            <a href="user/products.php?category=all" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
+            <a href="#collections" class="btn-ghost"><i class="fa-solid fa-layer-group"></i> Browse Collections</a>
+        </div>
+    </div>
 </div>
 
-<div class="container">
+<div class="container" id="collections">
     <!-- 4 Clickable Product Boxes with Live Moving Avatars -->
     <div class="section-header">
-        <h2><i class="fa-solid fa-layer-group" style="color:#38bdf8;"></i> Featured Product Categories</h2>
+        <h2><i class="fa-solid fa-layer-group" style="color:#818cf8;"></i> Featured Product Categories</h2>
     </div>
 
     <div class="folder-grid">
         <!-- Box 1 -> Product 1 (Audio / Earbuds Moving Avatar) -->
-        <a href="user/product1.php" class="folder-card theme-1">
+        <a href="user/product1.php" class="folder-card theme-1 reveal">
             <div class="avatar-stage">
                 <div class="aura-glow"></div>
                 <div class="orbit-ring"></div>
@@ -423,7 +458,7 @@ if (isset($conn) && $conn) {
         </a>
 
         <!-- Box 2 -> Product 2 (Streetwear / Hoodie Moving Avatar) -->
-        <a href="user/product2.php" class="folder-card theme-2">
+        <a href="user/product2.php" class="folder-card theme-2 reveal">
             <div class="avatar-stage">
                 <div class="aura-glow"></div>
                 <div class="orbit-ring" style="animation-duration: 9s;"></div>
@@ -441,7 +476,7 @@ if (isset($conn) && $conn) {
         </a>
 
         <!-- Box 3 -> Product 3 (Pro Gear / Studio Moving Avatar) -->
-        <a href="user/product3.php" class="folder-card theme-3">
+        <a href="user/product3.php" class="folder-card theme-3 reveal">
             <div class="avatar-stage">
                 <div class="aura-glow"></div>
                 <div class="orbit-ring" style="animation-duration: 15s;"></div>
@@ -459,7 +494,7 @@ if (isset($conn) && $conn) {
         </a>
 
         <!-- Box 4 -> Product 4 (Apparel / Basics Moving Avatar) -->
-        <a href="user/product4.php" class="folder-card theme-4">
+        <a href="user/product4.php" class="folder-card theme-4 reveal">
             <div class="avatar-stage">
                 <div class="aura-glow"></div>
                 <div class="orbit-ring" style="animation-duration: 10s;"></div>

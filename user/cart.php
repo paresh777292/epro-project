@@ -92,9 +92,9 @@ if (isset($conn)) {
     <style>
         .cart-container { max-width: 960px; margin: 0 auto; overflow: hidden; }
         table { width: 100%; border-collapse: collapse; }
-        thead { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+        thead { background: rgba(129, 140, 248, 0.14); color: #818cf8; }
         th, td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 14px; }
-        img.cart-thumb { border-radius: 10px; object-fit: cover; background: rgba(15, 23, 42, 0.8); }
+        img.cart-thumb { border-radius: 10px; object-fit: cover; background: rgba(12, 12, 16, 0.8); }
         .empty-msg { padding: 45px 20px; font-size: 16px; color: #94a3b8; }
         .btn-group { margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .btn-group .glass-btn { width: auto; min-width: 190px; }
@@ -155,7 +155,7 @@ if (isset($conn)) {
                         <?php endforeach; ?>
                         <tr>
                             <td colspan="4" style="text-align:right; font-weight:bold; color:#cbd5e1;">Grand Total:</td>
-                            <td style="font-weight:bold; font-size:17px; color:#38bdf8;">₹<?php echo number_format($total_bill, 2); ?></td>
+                            <td style="font-weight:bold; font-size:17px; color:#818cf8;">₹<?php echo number_format($total_bill, 2); ?></td>
                         </tr>
                     <?php else: ?>
                         <tr>

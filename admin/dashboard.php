@@ -49,7 +49,7 @@ if (isset($conn) && $conn) {
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #09090b 100%);
             min-height: 100vh;
             color: #f8fafc;
             padding: 30px 20px;
@@ -62,7 +62,7 @@ if (isset($conn) && $conn) {
 
         /* Top Header */
         .top-nav {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(24, 24, 27, 0.7);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
@@ -77,7 +77,7 @@ if (isset($conn) && $conn) {
         .brand h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -109,7 +109,7 @@ if (isset($conn) && $conn) {
         }
 
         .stat-card {
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(24, 24, 27, 0.6);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
@@ -136,7 +136,7 @@ if (isset($conn) && $conn) {
             border-radius: 12px;
         }
 
-        .icon-blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .icon-blue { background: rgba(129, 140, 248, 0.15); color: #818cf8; }
         .icon-green { background: rgba(52, 211, 153, 0.15); color: #34d399; }
         .icon-purple { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
 
@@ -158,7 +158,7 @@ if (isset($conn) && $conn) {
         }
 
         .menu-card {
-            background: rgba(30, 41, 59, 0.5);
+            background: rgba(24, 24, 27, 0.5);
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
@@ -195,7 +195,7 @@ if (isset($conn) && $conn) {
         }
 
         /* Distinct Card Colors */
-        .card-add i { color: #38bdf8; }
+        .card-add i { color: #818cf8; }
         .card-view i { color: #34d399; }
         .card-edit i { color: #fbbf24; }
         .card-users i { color: #a78bfa; }

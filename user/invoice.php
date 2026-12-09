@@ -94,7 +94,7 @@ $total_amount = floatval($order['total_amount']);
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1a1f36 100%);
+            background: linear-gradient(135deg, #09090b 0%, #111115 100%);
             color: #e2e8f0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             padding: 20px;
@@ -166,23 +166,23 @@ $total_amount = floatval($order['total_amount']);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
+            background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+            color: #09090b;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            box-shadow: 0 4px 12px rgba(129, 140, 248, 0.3);
         }
 
         .btn-secondary {
             background: transparent;
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
+            border: 1px solid #818cf8;
+            color: #818cf8;
         }
 
         .btn-secondary:hover {
-            background: #38bdf815;
+            background: #818cf815;
         }
 
         /* Invoice Styling */
@@ -207,7 +207,7 @@ $total_amount = floatval($order['total_amount']);
 
         .company-info h1 {
             font-size: 28px;
-            color: #0284c7;
+            color: #4f46e5;
             margin-bottom: 8px;
             display: flex;
             align-items: center;
@@ -244,7 +244,7 @@ $total_amount = floatval($order['total_amount']);
 
         .invoice-meta-value.id {
             font-size: 16px;
-            color: #0284c7;
+            color: #4f46e5;
         }
 
         .status-badge {
@@ -255,7 +255,7 @@ $total_amount = floatval($order['total_amount']);
             font-weight: 700;
             text-transform: uppercase;
             border: 1px solid #3b82f6;
-            color: #0284c7;
+            color: #4f46e5;
             margin-top: 8px;
         }
 
@@ -392,7 +392,7 @@ $total_amount = floatval($order['total_amount']);
         }
 
         .summary-row.total .summary-value {
-            color: #0284c7;
+            color: #4f46e5;
             font-size: 18px;
         }
 

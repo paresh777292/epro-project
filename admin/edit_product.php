@@ -82,9 +82,9 @@ if ($selected_id > 0) {
 
         /* Ambient Glow Gradient Background */
         body {
-            background-color: #0b0f19;
+            background-color: #09090b;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.18) 0%, transparent 40%),
                 radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.18) 0%, transparent 40%),
                 radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.14) 0%, transparent 50%);
             background-attachment: fixed;
@@ -100,7 +100,7 @@ if ($selected_id > 0) {
 
         /* Frosted Glass Header */
         .header-bar {
-            background: rgba(30, 41, 59, 0.65);
+            background: rgba(24, 24, 27, 0.65);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -116,7 +116,7 @@ if ($selected_id > 0) {
         .title-area h2 {
             font-size: 20px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -167,7 +167,7 @@ if ($selected_id > 0) {
 
         /* Main Form Card */
         .form-card {
-            background: rgba(30, 41, 59, 0.55);
+            background: rgba(24, 24, 27, 0.55);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -178,7 +178,7 @@ if ($selected_id > 0) {
 
         /* Dropdown Product Selection Area */
         .select-group {
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(12, 12, 16, 0.75);
             padding: 18px;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -201,7 +201,7 @@ if ($selected_id > 0) {
         select {
             flex: 1;
             padding: 11px 14px;
-            background: rgba(30, 41, 59, 0.9);
+            background: rgba(24, 24, 27, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 10px;
             color: #f8fafc;
@@ -210,7 +210,7 @@ if ($selected_id > 0) {
         }
 
         select option {
-            background: #1e293b;
+            background: #18181b;
             color: #f8fafc;
         }
 
@@ -246,7 +246,7 @@ if ($selected_id > 0) {
         .form-group input {
             width: 100%;
             padding: 12px 15px;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(12, 12, 16, 0.75);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             color: #f8fafc;
@@ -256,8 +256,8 @@ if ($selected_id > 0) {
         }
 
         .form-group input:focus, select:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+            border-color: #818cf8;
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.25);
         }
 
         .image-preview-wrapper {
@@ -265,7 +265,7 @@ if ($selected_id > 0) {
             align-items: center;
             gap: 15px;
             margin-top: 10px;
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(12, 12, 16, 0.5);
             padding: 10px 14px;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -276,7 +276,7 @@ if ($selected_id > 0) {
             height: 50px;
             border-radius: 8px;
             overflow: hidden;
-            background: #1e293b;
+            background: #18181b;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -327,7 +327,7 @@ if ($selected_id > 0) {
         }
 
         .footer-links a {
-            color: #38bdf8;
+            color: #818cf8;
             text-decoration: none;
             font-size: 13px;
             font-weight: 500;
@@ -426,7 +426,7 @@ if ($selected_id > 0) {
             </form>
         <?php else: ?>
             <div style="text-align: center; color: #94a3b8; padding: 25px 0;">
-                <i class="fa-solid fa-arrow-up" style="font-size: 24px; margin-bottom: 10px; color: #38bdf8;"></i>
+                <i class="fa-solid fa-arrow-up" style="font-size: 24px; margin-bottom: 10px; color: #818cf8;"></i>
                 <p>Upar dropdown menu se product select karke <b>Load</b> par click karein.</p>
             </div>
         <?php endif; ?>

@@ -85,8 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
         body {
-            background-color: #0b0f19;
-            background-image: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 40%);
+            background-color: #09090b;
+            background-image: radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.18) 0%, transparent 40%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             color: #f8fafc;
         }
         .card {
-            background: rgba(30, 41, 59, 0.65);
+            background: rgba(24, 24, 27, 0.65);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
@@ -104,24 +104,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             max-width: 380px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.4);
         }
-        h2 { text-align: center; margin-bottom: 20px; color: #38bdf8; }
+        h2 { text-align: center; margin-bottom: 20px; color: #818cf8; }
         .input-group { margin-bottom: 15px; }
         label { display: block; font-size: 13px; margin-bottom: 6px; color: #94a3b8; }
         input {
             width: 100%;
             padding: 12px 14px;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(12, 12, 16, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 10px;
             color: white;
             font-size: 14px;
             outline: none;
         }
-        input:focus { border-color: #38bdf8; }
+        input:focus { border-color: #818cf8; }
         .btn {
             width: 100%;
             padding: 13px;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             border: none;
             border-radius: 10px;
             color: white;
@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         }
         .error { background: rgba(244, 63, 94, 0.2); color: #f43f5e; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; text-align: center; }
         .link { text-align: center; margin-top: 15px; font-size: 13px; color: #94a3b8; }
-        .link a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+        .link a { color: #818cf8; text-decoration: none; font-weight: 600; }
     </style>
 </head>
 <body>

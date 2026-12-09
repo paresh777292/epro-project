@@ -69,9 +69,9 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
         body {
-            background-color: #0b0f19;
+            background-color: #09090b;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.18) 0%, transparent 40%),
                 radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.18) 0%, transparent 40%),
                 radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.14) 0%, transparent 50%);
             background-attachment: fixed;
@@ -81,7 +81,7 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
         }
         .container { max-width: 1150px; margin: 0 auto; }
         .header-bar {
-            background: rgba(30, 41, 59, 0.65);
+            background: rgba(24, 24, 27, 0.65);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
@@ -95,7 +95,7 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
         .title-area h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -120,7 +120,7 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
         
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
         .stat-card {
-            background: rgba(30, 41, 59, 0.55);
+            background: rgba(24, 24, 27, 0.55);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
@@ -133,13 +133,13 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
         .stat-info p { color: #94a3b8; font-size: 13px; }
         .stat-icon { font-size: 26px; padding: 14px; border-radius: 12px; }
         .icon-green { background: rgba(52, 211, 153, 0.15); color: #34d399; }
-        .icon-blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .icon-blue { background: rgba(129, 140, 248, 0.15); color: #818cf8; }
         .icon-pink { background: rgba(244, 114, 182, 0.15); color: #f472b6; }
 
         .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
         @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
         .chart-card {
-            background: rgba(30, 41, 59, 0.55);
+            background: rgba(24, 24, 27, 0.55);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
@@ -191,7 +191,7 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
     <div class="charts-grid">
         <div class="chart-card">
             <div class="chart-header">
-                <i class="fa-solid fa-wave-square" style="color:#38bdf8;"></i> Real Monthly Revenue Trend (₹)
+                <i class="fa-solid fa-wave-square" style="color:#818cf8;"></i> Real Monthly Revenue Trend (₹)
             </div>
             <div class="chart-box">
                 <canvas id="salesTrendChart"></canvas>
@@ -213,8 +213,8 @@ if ($cat_res && mysqli_num_rows($cat_res) > 0) {
 // Live Trend Line Chart
 const ctxTrend = document.getElementById('salesTrendChart').getContext('2d');
 const gradientTrend = ctxTrend.createLinearGradient(0, 0, 0, 300);
-gradientTrend.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
-gradientTrend.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+gradientTrend.addColorStop(0, 'rgba(129, 140, 248, 0.45)');
+gradientTrend.addColorStop(1, 'rgba(129, 140, 248, 0.0)');
 
 new Chart(ctxTrend, {
     type: 'line',
@@ -223,12 +223,12 @@ new Chart(ctxTrend, {
         datasets: [{
             label: 'Actual Revenue (₹)',
             data: <?php echo json_encode($chart_sales); ?>,
-            borderColor: '#38bdf8',
+            borderColor: '#818cf8',
             borderWidth: 3,
             backgroundColor: gradientTrend,
             fill: true,
             tension: 0.4,
-            pointBackgroundColor: '#38bdf8',
+            pointBackgroundColor: '#818cf8',
             pointRadius: 5
         }]
     },
@@ -251,7 +251,7 @@ new Chart(ctxDoughnut, {
         labels: <?php echo json_encode($categories); ?>,
         datasets: [{
             data: <?php echo json_encode($cat_counts); ?>,
-            backgroundColor: ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'],
+            backgroundColor: ['#818cf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'],
             borderWidth: 0
         }]
     },

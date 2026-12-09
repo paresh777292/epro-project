@@ -197,9 +197,9 @@ $subtitle = ($purpose === 'signup')
             gap: 8px;
             padding: 6px 12px;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #38bdf8;
+            background: rgba(129, 140, 248, 0.14);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            color: #818cf8;
             font-size: 12px;
             font-weight: 600;
             margin-bottom: 14px;
@@ -227,8 +227,8 @@ $subtitle = ($purpose === 'signup')
             margin-top: 6px;
             padding: 4px 10px;
             border-radius: 8px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(12, 12, 16, 0.85);
+            border: 1px solid rgba(129, 140, 248, 0.4);
             color: #34d399;
             font-size: 18px;
             letter-spacing: 5px;
@@ -238,9 +238,9 @@ $subtitle = ($purpose === 'signup')
             margin-bottom: 16px;
             padding: 11px 14px;
             border-radius: 12px;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #bae6fd;
+            background: rgba(129, 140, 248, 0.12);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            color: #e0e7ff;
             font-size: 12.5px;
         }
         .resend-row {
@@ -253,8 +253,8 @@ $subtitle = ($purpose === 'signup')
         }
         .resend-btn {
             background: transparent;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: #38bdf8;
+            border: 1px solid rgba(129, 140, 248, 0.4);
+            color: #818cf8;
             padding: 8px 14px;
             border-radius: 10px;
             font-size: 12.5px;
@@ -263,7 +263,7 @@ $subtitle = ($purpose === 'signup')
             transition: background 0.2s;
         }
         .resend-btn:hover {
-            background: rgba(56, 189, 248, 0.14);
+            background: rgba(129, 140, 248, 0.14);
         }
         .back-link {
             color: #94a3b8;

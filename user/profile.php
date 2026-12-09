@@ -122,7 +122,7 @@ $query_stmt->close();
         .settings-card { padding: 28px; margin-bottom: 22px; }
         .settings-card h3 {
             font-size: 18px;
-            color: #38bdf8;
+            color: #818cf8;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
@@ -131,7 +131,7 @@ $query_stmt->close();
         .big-avatar {
             width: 92px;
             height: 92px;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             color: white;
             border-radius: 50%;
             display: flex;
@@ -141,14 +141,14 @@ $query_stmt->close();
             font-weight: 700;
             margin: 0 auto 16px;
             text-transform: uppercase;
-            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 8px 24px rgba(129, 140, 248, 0.35);
             border: 2px solid rgba(255, 255, 255, 0.25);
         }
         .profile-card h2 { margin: 6px 0 4px; font-size: 22px; color: #f8fafc; }
         .profile-sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
         .info-box {
             text-align: left;
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(12, 12, 16, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 16px;
             border-radius: 14px;
@@ -160,7 +160,7 @@ $query_stmt->close();
             padding-bottom: 8px;
         }
         .info-item:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
-        .label { font-size: 11px; color: #38bdf8; letter-spacing: 0.8px; display: block; margin-bottom: 2px; }
+        .label { font-size: 11px; color: #818cf8; letter-spacing: 0.8px; display: block; margin-bottom: 2px; }
         .value { font-size: 15px; color: #f1f5f9; font-weight: 500; }
         .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
         .btn-group .glass-btn { flex: 1 1 45%; }

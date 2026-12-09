@@ -68,8 +68,10 @@ if (!empty($user_name)) {
     <title><?php echo htmlspecialchars($product['name']); ?> | E-PRO</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/glass.css">
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/stars.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/script.js"></script>
     <style>
         * {
             margin: 0;
@@ -78,20 +80,15 @@ if (!empty($user_name)) {
             font-family: 'Poppins', sans-serif;
         }
 
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-        }
-
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 18px 35px;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(12, 12, 16, 0.72);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -100,7 +97,7 @@ if (!empty($user_name)) {
         .logo {
             font-size: 22px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #818cf8;
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -122,7 +119,7 @@ if (!empty($user_name)) {
         }
 
         .nav-links a:hover {
-            color: #38bdf8;
+            color: #818cf8;
         }
 
         .container {
@@ -132,8 +129,8 @@ if (!empty($user_name)) {
         }
 
         .product-section {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.2);
             border-radius: 20px;
             padding: 40px;
             display: grid;
@@ -147,7 +144,7 @@ if (!empty($user_name)) {
             position: relative;
             border-radius: 16px;
             overflow: hidden;
-            background: #0f172a;
+            background: #09090b;
             aspect-ratio: 1;
         }
 
@@ -173,11 +170,11 @@ if (!empty($user_name)) {
         .product-category {
             display: inline-block;
             padding: 6px 14px;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(129, 140, 248, 0.15);
+            border: 1px solid rgba(129, 140, 248, 0.3);
             border-radius: 20px;
             font-size: 12px;
-            color: #38bdf8;
+            color: #818cf8;
             font-weight: 700;
             margin-bottom: 16px;
         }
@@ -227,9 +224,9 @@ if (!empty($user_name)) {
         .qty-btn {
             width: 40px;
             height: 40px;
-            border: 1px solid #38bdf8;
+            border: 1px solid #818cf8;
             background: transparent;
-            color: #38bdf8;
+            color: #818cf8;
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
@@ -237,8 +234,8 @@ if (!empty($user_name)) {
         }
 
         .qty-btn:hover {
-            background: #38bdf8;
-            color: #0f172a;
+            background: #818cf8;
+            color: #09090b;
         }
 
         .qty-display {
@@ -248,29 +245,22 @@ if (!empty($user_name)) {
             font-size: 16px;
         }
 
-        .btn-add-to-cart {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px #38bdf840;
+        .detail-cta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
         }
-
-        .btn-add-to-cart:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px #38bdf8;
+        .btn-add-to-cart,
+        .btn-buy-now {
+            width: 100%;
+            padding: 15px 18px;
+            font-size: 15px;
         }
 
         /* Reviews Section */
         .reviews-section {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.2);
             border-radius: 20px;
             padding: 40px;
             backdrop-filter: blur(10px);
@@ -282,7 +272,7 @@ if (!empty($user_name)) {
             gap: 40px;
             margin-bottom: 40px;
             padding-bottom: 40px;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            border-bottom: 1px solid rgba(129, 140, 248, 0.2);
         }
 
         .rating-summary {
@@ -294,7 +284,7 @@ if (!empty($user_name)) {
         .rating-big {
             font-size: 64px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #818cf8;
         }
 
         .rating-stats {
@@ -324,7 +314,7 @@ if (!empty($user_name)) {
 
         .rating-bar-progress {
             height: 100%;
-            background: linear-gradient(90deg, #38bdf8, #0284c7);
+            background: linear-gradient(90deg, #818cf8, #4f46e5);
             border-radius: 4px;
             transition: width 0.3s;
         }
@@ -337,8 +327,8 @@ if (!empty($user_name)) {
 
         /* Review Form */
         .review-form {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: rgba(24, 24, 27, 0.6);
+            border: 1px solid rgba(129, 140, 248, 0.2);
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 40px;
@@ -367,7 +357,7 @@ if (!empty($user_name)) {
             width: 100%;
             padding: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(12, 12, 16, 0.6);
             border-radius: 8px;
             color: #e2e8f0;
             font-family: 'Poppins', sans-serif;
@@ -377,10 +367,10 @@ if (!empty($user_name)) {
 
         .form-group input:focus,
         .form-group textarea:focus {
-            border-color: #38bdf8;
-            background: rgba(15, 23, 42, 0.9);
+            border-color: #818cf8;
+            background: rgba(12, 12, 16, 0.9);
             outline: none;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.2);
         }
 
         .form-group textarea {
@@ -400,8 +390,8 @@ if (!empty($user_name)) {
 
         .btn-submit-review {
             padding: 12px 32px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
+            background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+            color: #09090b;
             border: none;
             border-radius: 10px;
             font-weight: 700;
@@ -411,7 +401,7 @@ if (!empty($user_name)) {
 
         .btn-submit-review:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px #38bdf8;
+            box-shadow: 0 6px 25px #818cf8;
         }
 
         /* Reviews List */
@@ -422,16 +412,16 @@ if (!empty($user_name)) {
         }
 
         .review-card {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.15);
+            background: rgba(24, 24, 27, 0.6);
+            border: 1px solid rgba(129, 140, 248, 0.15);
             border-radius: 12px;
             padding: 24px;
             transition: all 0.2s;
         }
 
         .review-card:hover {
-            border-color: #38bdf8;
-            background: rgba(30, 41, 59, 0.8);
+            border-color: #818cf8;
+            background: rgba(24, 24, 27, 0.8);
         }
 
         .review-header {
@@ -489,7 +479,7 @@ if (!empty($user_name)) {
         }
     </style>
 </head>
-<body>
+<body class="glass-page">
     <!-- Navigation -->
     <nav class="navbar">
         <div class="epro-nav-brand-group">
@@ -513,7 +503,8 @@ if (!empty($user_name)) {
                 <a href="profile.php"><?php echo htmlspecialchars($user_name); ?></a>
                 <a href="../logout.php" style="color: #ef4444;">Logout</a>
             <?php else: ?>
-                <a href="login.php" style="color: #38bdf8;">Login</a>
+                <a href="login.php" class="btn-ghost" style="padding: 7px 14px; border-radius: 10px;">Login</a>
+                <a href="signup.php" class="btn-primary" style="padding: 7px 14px; border-radius: 10px;">Sign Up</a>
             <?php endif; ?>
         </div>
     </nav>
@@ -554,9 +545,14 @@ if (!empty($user_name)) {
                     <button class="qty-btn" onclick="increaseQuantity()">+</button>
                 </div>
 
-                <button class="btn-add-to-cart" onclick="addProductToCart(<?php echo $product['id']; ?>)">
-                    <i class="fa-solid fa-shopping-cart"></i> Add to Cart
-                </button>
+                <div class="detail-cta-row">
+                    <button type="button" class="btn-primary btn-add-to-cart" onclick="addProductToCart(<?php echo $product['id']; ?>, false)">
+                        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    </button>
+                    <button type="button" class="btn-buy btn-buy-now" onclick="addProductToCart(<?php echo $product['id']; ?>, true)">
+                        <i class="fa-solid fa-bolt"></i> Buy Now
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -633,7 +629,7 @@ if (!empty($user_name)) {
             document.getElementById('quantityDisplay').textContent = currentQuantity;
         }
 
-        function addProductToCart(productId) {
+        function addProductToCart(productId, goToCheckout = false) {
             const formData = new FormData();
             formData.append('action', 'add_item');
             formData.append('product_id', productId);
@@ -646,7 +642,14 @@ if (!empty($user_name)) {
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
+                        if (goToCheckout) {
+                            window.location.href = 'payment.php';
+                            return;
+                        }
                         showToast(`Added ${currentQuantity} item(s) to cart!`, 'success');
+                        if (typeof window.eproBumpCartBadge === 'function') {
+                            window.eproBumpCartBadge();
+                        }
                         setTimeout(() => CartDrawerManager.open(), 500);
                     } else {
                         showToast(data.message || 'Error adding to cart', 'error');

@@ -79,9 +79,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
         body {
-            background-color: #0b0f19;
+            background-color: #09090b;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.12) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.12) 0%, transparent 40%);
             min-height: 100vh;
             color: #f8fafc;
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
         .form-card {
             max-width: 600px;
             margin: auto;
-            background: rgba(30, 41, 59, 0.65);
+            background: rgba(24, 24, 27, 0.65);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
         .header-box h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -126,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
             font-weight: 500;
             transition: 0.2s;
         }
-        .back-btn:hover { color: #38bdf8; }
+        .back-btn:hover { color: #818cf8; }
 
         .toast-msg {
             background: rgba(34, 197, 94, 0.2);
@@ -165,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
         .form-control {
             width: 100%;
             padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(12, 12, 16, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             color: #f8fafc;
@@ -175,32 +175,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
         }
 
         .form-control:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+            border-color: #818cf8;
+            box-shadow: 0 0 10px rgba(129, 140, 248, 0.25);
         }
 
         select.form-control option {
-            background: #1e293b;
+            background: #18181b;
             color: #f8fafc;
         }
 
         .btn-add {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             border: none;
             border-radius: 10px;
             color: white;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+            box-shadow: 0 6px 20px rgba(129, 140, 248, 0.3);
             transition: 0.2s;
             margin-top: 10px;
         }
         .btn-add:hover {
             opacity: 0.95;
-            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 8px 25px rgba(129, 140, 248, 0.5);
         }
     </style>
 </head>

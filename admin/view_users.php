@@ -61,7 +61,7 @@ $total_users = ($result) ? mysqli_num_rows($result) : 0;
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #09090b 100%);
             min-height: 100vh;
             color: #f8fafc;
             padding: 35px 20px;
@@ -74,7 +74,7 @@ $total_users = ($result) ? mysqli_num_rows($result) : 0;
 
         /* Glassmorphism Header */
         .header-bar {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(24, 24, 27, 0.7);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
@@ -89,7 +89,7 @@ $total_users = ($result) ? mysqli_num_rows($result) : 0;
         .title-area h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
             -webkit-fill-color: transparent;
             display: flex;
@@ -146,7 +146,7 @@ $total_users = ($result) ? mysqli_num_rows($result) : 0;
 
         /* Glassmorphism Table Card */
         .table-card {
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(24, 24, 27, 0.6);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
@@ -161,7 +161,7 @@ $total_users = ($result) ? mysqli_num_rows($result) : 0;
         }
 
         thead {
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(12, 12, 16, 0.7);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 

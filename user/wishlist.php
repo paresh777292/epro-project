@@ -50,19 +50,12 @@ $stmt->close();
     <title>My Wishlist - E-PRO</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/glass.css">
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/script.js"></script>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #e2e8f0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            padding: 0;
         }
 
         .container {
@@ -77,27 +70,27 @@ $stmt->close();
             gap: 16px;
             margin-bottom: 40px;
             padding: 32px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(129, 140, 248, 0.1) 100%);
-            border: 1px solid #38bdf825;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.1) 0%, rgba(129, 140, 248, 0.1) 100%);
+            border: 1px solid #818cf825;
             border-radius: 16px;
             backdrop-filter: blur(10px);
         }
 
         .header-icon {
             font-size: 48px;
-            color: #38bdf8;
+            color: #818cf8;
             width: 64px;
             height: 64px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #38bdf815;
+            background: #818cf815;
             border-radius: 12px;
         }
 
         .header-content h1 {
             font-size: 32px;
-            color: #38bdf8;
+            color: #818cf8;
             margin-bottom: 8px;
             font-weight: 700;
         }
@@ -111,15 +104,15 @@ $stmt->close();
         .empty-state {
             text-align: center;
             padding: 80px 40px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
-            border: 2px dashed #38bdf840;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
+            border: 2px dashed #818cf840;
             border-radius: 16px;
             backdrop-filter: blur(10px);
         }
 
         .empty-state-icon {
             font-size: 80px;
-            color: #38bdf840;
+            color: #818cf840;
             margin-bottom: 24px;
             display: inline-block;
         }
@@ -141,8 +134,8 @@ $stmt->close();
         .btn-continue-shopping {
             display: inline-block;
             padding: 14px 32px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
+            background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+            color: #09090b;
             border: none;
             border-radius: 10px;
             font-size: 15px;
@@ -150,12 +143,12 @@ $stmt->close();
             cursor: pointer;
             text-decoration: none;
             transition: all 0.3s;
-            box-shadow: 0 4px 15px #38bdf840;
+            box-shadow: 0 4px 15px #818cf840;
         }
 
         .btn-continue-shopping:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px #38bdf8;
+            box-shadow: 0 6px 25px #818cf8;
         }
 
         /* Wishlist Grid */
@@ -166,8 +159,8 @@ $stmt->close();
         }
 
         .wishlist-card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #38bdf825;
+            background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+            border: 1px solid #818cf825;
             border-radius: 14px;
             overflow: hidden;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -178,9 +171,9 @@ $stmt->close();
         }
 
         .wishlist-card:hover {
-            border-color: #38bdf8;
+            border-color: #818cf8;
             transform: translateY(-8px);
-            box-shadow: 0 12px 40px #38bdf820;
+            box-shadow: 0 12px 40px #818cf820;
         }
 
         .card-image-container {
@@ -188,7 +181,7 @@ $stmt->close();
             width: 100%;
             aspect-ratio: 1;
             overflow: hidden;
-            background: #0f172a;
+            background: #09090b;
         }
 
         .card-image {
@@ -253,7 +246,7 @@ $stmt->close();
 
         .card-price {
             font-size: 20px;
-            color: #38bdf8;
+            color: #818cf8;
             font-weight: 700;
             margin-bottom: 16px;
         }
@@ -266,20 +259,20 @@ $stmt->close();
         .btn-move-to-cart {
             flex: 1;
             padding: 12px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #0f172a;
+            background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+            color: #09090b;
             border: none;
             border-radius: 8px;
             font-weight: 700;
             cursor: pointer;
             font-size: 14px;
             transition: all 0.3s;
-            box-shadow: 0 4px 15px #38bdf840;
+            box-shadow: 0 4px 15px #818cf840;
         }
 
         .btn-move-to-cart:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px #38bdf8;
+            box-shadow: 0 6px 25px #818cf8;
         }
 
         .btn-move-to-cart:active {
@@ -328,7 +321,7 @@ $stmt->close();
         }
     </style>
 </head>
-<body>
+<body class="glass-page">
     <nav class="glass-navbar">
         <div class="epro-nav-brand-group">
             <button type="button" class="epro-menu-trigger" onclick="LeftSidebarManager.open()" aria-label="Open menu">

@@ -91,8 +91,10 @@ $epro_base = epro_base_url();
     <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/glass.css">
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/stars.js"></script>
+    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/script.js"></script>
     
     <style>
         * { 
@@ -103,40 +105,24 @@ $epro_base = epro_base_url();
             scroll-behavior: smooth; 
         }
 
-        /* Dynamic Background */
-        @keyframes dynamicColorFlow {
-            0% { background-position: 0% 50%; }
-            25% { background-position: 50% 100%; }
-            50% { background-position: 100% 50%; }
-            75% { background-position: 50% 0%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        body {
-            background: linear-gradient(-45deg, #091e3a, #2b1055, #4c1d95, #0f4c5c, #1e1b4b, #3b0764);
-            background-size: 400% 400%;
-            animation: dynamicColorFlow 14s ease infinite;
-            min-height: 100vh;
-            color: #f8fafc;
-        }
-
         /* Navbar */
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 18px 35px;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(12, 12, 16, 0.72);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .logo { font-size: 22px; font-weight: 700; color: #38bdf8; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo { font-size: 22px; font-weight: 700; color: #818cf8; text-decoration: none; display: flex; align-items: center; gap: 8px; }
         .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
-        .nav-links a:hover { color: #38bdf8; }
+        .nav-links a:hover { color: #818cf8; }
         
         .cart-badge {
             position: relative;
@@ -149,19 +135,19 @@ $epro_base = epro_base_url();
             position: absolute;
             top: -8px;
             right: -10px;
-            background: #f43f5e;
-            color: white;
+            background: linear-gradient(135deg, #d97706, #fbbf24);
+            color: #09090b;
             border-radius: 50%;
             padding: 2px 6px;
             font-size: 10px;
-            font-weight: bold;
+            font-weight: 700;
         }
 
         .user-avatar-badge {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             color: white;
             display: flex;
             align-items: center;
@@ -201,7 +187,7 @@ $epro_base = epro_base_url();
             font-weight: 600;
             text-decoration: none;
             color: #cbd5e1;
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(12, 12, 16, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
             white-space: nowrap;
@@ -210,17 +196,17 @@ $epro_base = epro_base_url();
         }
 
         .cat-pill:hover {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(129, 140, 248, 0.15);
+            color: #818cf8;
+            border-color: rgba(129, 140, 248, 0.3);
             transform: translateY(-2px);
         }
 
         .cat-pill.active {
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             color: white;
             border-color: transparent;
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 4px 15px rgba(129, 140, 248, 0.35);
         }
 
         .section-header {
@@ -234,7 +220,7 @@ $epro_base = epro_base_url();
         .section-header h2 {
             font-size: 22px;
             font-weight: 700;
-            background: linear-gradient(90deg, #38bdf8, #c084fc);
+            background: linear-gradient(90deg, #818cf8, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
@@ -251,12 +237,14 @@ $epro_base = epro_base_url();
         }
 
         .product-card {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+            background: rgba(24, 24, 27, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
             display: flex;
             flex-direction: column;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
@@ -264,9 +252,9 @@ $epro_base = epro_base_url();
         
         .product-card:hover { 
             transform: translateY(-8px); 
-            border-color: rgba(56, 189, 248, 0.5); 
-            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45); 
-            background: rgba(15, 23, 42, 0.65);
+            border-color: rgba(129, 140, 248, 0.45); 
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(129, 140, 248, 0.18); 
+            background: rgba(24, 24, 27, 0.72);
         }
 
         /* Image Wrapper with Floating Heart */
@@ -330,8 +318,8 @@ $epro_base = epro_base_url();
 
         /* Active Liked State */
         .wishlist-btn.active svg {
-            fill: #ef4444 !important;
-            stroke: #ef4444 !important;
+            fill: #f43f5e !important;
+            stroke: #f43f5e !important;
             transform: scale(1.08) !important;
         }
 
@@ -347,39 +335,40 @@ $epro_base = epro_base_url();
             display: inline-block;
             font-size: 11px; 
             text-transform: uppercase; 
-            color: #38bdf8; 
+            color: #818cf8; 
             font-weight: 600; 
             letter-spacing: 0.5px; 
-            background: rgba(56, 189, 248, 0.12); 
+            background: rgba(129, 140, 248, 0.12); 
             padding: 3px 10px; 
             border-radius: 12px; 
-            border: 1px solid rgba(56, 189, 248, 0.25); 
+            border: 1px solid rgba(129, 140, 248, 0.25); 
             margin-bottom: 6px; 
         }
 
         .prod-title { font-size: 16px; font-weight: 600; margin: 4px 0 8px 0; color: #f8fafc; }
 
+        .prod-card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
         .btn-add {
             width: 100%;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: white;
-            border: none;
-            padding: 11px;
-            border-radius: 10px;
-            font-weight: 600;
+            padding: 10px 12px;
             font-size: 13px;
-            text-align: center;
-            cursor: pointer;
-            display: block;
-            transition: 0.2s;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            border-radius: 10px;
         }
-        .btn-add:hover { opacity: 0.9; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.5); }
+        .btn-buy-sm {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 13px;
+            border-radius: 10px;
+        }
 
         .no-prods {
             text-align: center;
             padding: 50px 20px;
-            color: #94a3b8;
+            color: #cbd5e1;
         }
 
         /* Search Bar Styles */
@@ -398,7 +387,7 @@ $epro_base = epro_base_url();
             padding: 10px 18px;
             border-radius: 25px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(12, 12, 16, 0.6);
             color: #f8fafc;
             font-size: 13px;
             outline: none;
@@ -409,9 +398,9 @@ $epro_base = epro_base_url();
         .search-input::placeholder { color: #94a3b8; }
 
         .search-input:focus {
-            border-color: #38bdf8;
-            background: rgba(15, 23, 42, 0.9);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            border-color: #818cf8;
+            background: rgba(12, 12, 16, 0.9);
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.3);
         }
 
         .search-results-dropdown {
@@ -419,8 +408,8 @@ $epro_base = epro_base_url();
             top: calc(100% + 6px);
             left: 0;
             right: 0;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(12, 12, 16, 0.95);
+            border: 1px solid rgba(129, 140, 248, 0.3);
             border-radius: 14px;
             max-height: 380px;
             overflow-y: auto;
@@ -444,14 +433,14 @@ $epro_base = epro_base_url();
         }
 
         .search-result-item:last-child { border-bottom: none; }
-        .search-result-item:hover { background: rgba(56, 189, 248, 0.12); }
+        .search-result-item:hover { background: rgba(129, 140, 248, 0.12); }
 
         .search-result-image {
             width: 42px;
             height: 42px;
             border-radius: 8px;
             object-fit: cover;
-            background: #1e293b;
+            background: #18181b;
             flex-shrink: 0;
         }
 
@@ -475,7 +464,7 @@ $epro_base = epro_base_url();
             color: #94a3b8;
         }
 
-        .search-result-price { font-weight: 700; color: #38bdf8; }
+        .search-result-price { font-weight: 700; color: #818cf8; }
         .search-no-results { padding: 16px; text-align: center; color: #94a3b8; font-size: 13px; }
 
         /* Discount Badge */
@@ -505,13 +494,14 @@ $epro_base = epro_base_url();
         .prod-price { font-size: 18px; font-weight: 700; color: #34d399; }
         .prod-price-mrp {
             font-size: 13px;
-            color: #94a3b8;
+            color: #cbd5e1;
+            opacity: 0.72;
             text-decoration: line-through;
             font-weight: 600;
         }
     </style>
 </head>
-<body>
+<body class="glass-page">
 
 <!-- Navigation Bar -->
 <nav class="navbar">
@@ -537,7 +527,7 @@ $epro_base = epro_base_url();
     <div class="nav-links">
         <a href="../index.php">Home</a>
         <a href="../index.php#about">About</a>
-        <a href="products.php" style="color:#38bdf8; font-weight:600;">Products</a>
+        <a href="products.php" class="active" style="color:#818cf8; font-weight:600;">Products</a>
         <a href="wishlist.php">Wishlist</a>
         <?php if (!empty($user_id)): ?>
             <a href="my_orders.php">My Orders</a>
@@ -560,7 +550,8 @@ $epro_base = epro_base_url();
                 <a href="../logout.php" style="color:#f43f5e; font-size:13px;" title="Logout"><i class="fa-solid fa-power-off"></i></a>
             </div>
         <?php else: ?>
-            <a href="login.php" style="color:#38bdf8; font-weight:600;">Login</a>
+            <a href="login.php" class="btn-ghost" style="padding:7px 14px; border-radius:10px;">Login</a>
+            <a href="signup.php" class="btn-primary" style="padding:7px 14px; border-radius:10px;">Sign Up</a>
         <?php endif; ?>
     </div>
 </nav>
@@ -582,7 +573,7 @@ $epro_base = epro_base_url();
     <!-- Products Header -->
     <div class="section-header">
         <h2>
-            <i class="fa-solid fa-tags" style="color:#38bdf8;"></i> 
+            <i class="fa-solid fa-tags" style="color:#818cf8;"></i> 
             <?php echo ($selected_cat === 'all') ? 'All Store Collection' : ucfirst(htmlspecialchars($selected_cat)) . ' Collection'; ?>
         </h2>
     </div>
@@ -593,7 +584,7 @@ $epro_base = epro_base_url();
             <?php foreach ($db_products as $p): 
                 $img_path = resolveProductImage($p['image'] ?? '');
             ?>
-            <div class="product-card" id="product-<?php echo $p['id']; ?>">
+            <div class="product-card reveal" id="product-<?php echo $p['id']; ?>">
                 <div class="img-wrap">
                     <!-- Discount Badge -->
                     <?php
@@ -634,9 +625,14 @@ $epro_base = epro_base_url();
                             <div class="prod-price-mrp">₹<?php echo number_format($p['mrp'], 2); ?></div>
                             <?php endif; ?>
                         </div>
-                        <button class="btn-add" onclick="addToCartAjax(<?php echo $p['id']; ?>, this)" type="button">
-                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
-                        </button>
+                        <div class="prod-card-actions">
+                            <button class="btn-primary btn-add" onclick="addToCartAjax(<?php echo $p['id']; ?>, this)" type="button">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                            <button class="btn-buy btn-buy-sm" onclick="buyNowAjax(<?php echo $p['id']; ?>, this)" type="button">
+                                <i class="fa-solid fa-bolt"></i> Buy Now
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -680,7 +676,7 @@ function addToCartAjax(productId, btn) {
             if (typeof showToast === 'function') {
                 showToast(data.message || 'Added to cart!', 'success');
             }
-            updateCartCount();
+            updateCartCount(true);
             if (typeof CartDrawerManager !== 'undefined' && CartDrawerManager.open) {
                 setTimeout(() => CartDrawerManager.open(), 300);
             }
@@ -700,10 +696,45 @@ function addToCartAjax(productId, btn) {
     });
 }
 
+function buyNowAjax(productId, btn) {
+    btn.disabled = true;
+    const originalHTML = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Wait...';
+
+    const formData = new FormData();
+    formData.append('action', 'add_item');
+    formData.append('product_id', productId);
+    formData.append('quantity', 1);
+
+    fetch(`${EPRO_BASE}/api/cart_handler.php`, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data && (data.success || data.status === 'success')) {
+            window.location.href = 'payment.php';
+        } else {
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            if (typeof showToast === 'function') {
+                showToast(data.message || 'Could not proceed to checkout', 'error');
+            }
+        }
+    })
+    .catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        if (typeof showToast === 'function') {
+            showToast('Connection error', 'error');
+        }
+    });
+}
+
 /**
  * Update cart count badge
  */
-function updateCartCount() {
+function updateCartCount(triggerBump = false) {
     fetch(`${EPRO_BASE}/api/cart_handler.php?action=get_cart`)
         .then(response => response.json())
         .then(data => {
@@ -711,6 +742,9 @@ function updateCartCount() {
                 const count = data.items.reduce((sum, item) => sum + (parseInt(item.quantity) || 1), 0);
                 const badge = document.getElementById('cartCountBadge');
                 if (badge) badge.textContent = count;
+                if (triggerBump && typeof window.eproBumpCartBadge === 'function') {
+                    window.eproBumpCartBadge();
+                }
             }
         })
         .catch(error => console.error('Error updating cart count:', error));
@@ -852,7 +886,7 @@ function goToProduct(productId) {
     if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         target.style.transition = 'box-shadow 0.3s ease';
-        target.style.boxShadow = '0 0 25px rgba(56, 189, 248, 0.8)';
+        target.style.boxShadow = '0 0 25px rgba(129, 140, 248, 0.8)';
         setTimeout(() => {
             target.style.boxShadow = '';
         }, 2000);

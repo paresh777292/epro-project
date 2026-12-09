@@ -63,7 +63,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body {
-            background: linear-gradient(135deg, #0b0f19 0%, #1e293b 100%);
+            background: linear-gradient(135deg, #09090b 0%, #18181b 100%);
             color: #f8fafc;
             min-height: 100vh;
             padding: 30px 20px;
@@ -77,10 +77,10 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             flex-wrap: wrap;
             gap: 12px;
         }
-        .top-bar h1 { font-size: 24px; color: #38bdf8; display: flex; align-items: center; gap: 10px; }
+        .top-bar h1 { font-size: 24px; color: #818cf8; display: flex; align-items: center; gap: 10px; }
         .back-links { display: flex; gap: 14px; }
         .back-links a { color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; }
-        .back-links a:hover { color: #38bdf8; }
+        .back-links a:hover { color: #818cf8; }
 
         .checkout-grid {
             display: grid;
@@ -89,8 +89,8 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             align-items: start;
         }
         .card-box {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(12, 12, 16, 0.72);
+            border: 1px solid rgba(129, 140, 248, 0.22);
             border-radius: 18px;
             padding: 24px;
             backdrop-filter: blur(16px);
@@ -100,7 +100,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
         .section-heading {
             font-size: 18px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #818cf8;
             margin-bottom: 16px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -118,7 +118,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
         .summary-item-left { display: flex; align-items: center; gap: 12px; }
-        .summary-item-left img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #1e293b; }
+        .summary-item-left img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #18181b; }
         .summary-item-name { font-size: 14px; font-weight: 600; color: #f1f5f9; }
         .summary-item-qty { font-size: 12px; color: #94a3b8; }
         .summary-item-price { font-weight: 600; color: #34d399; font-size: 14px; }
@@ -129,7 +129,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             padding: 10px 18px;
             border: none;
             border-radius: 10px;
-            background: #0284c7;
+            background: #4f46e5;
             color: #fff;
             font-weight: 600;
             cursor: pointer;
@@ -151,21 +151,21 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
         .totals-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
         .total-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #cbd5e1; }
         .total-line.discount { color: #34d399; }
-        .total-line.grand { font-size: 18px; font-weight: 700; color: #38bdf8; margin-top: 10px; }
+        .total-line.grand { font-size: 18px; font-weight: 700; color: #818cf8; margin-top: 10px; }
 
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
         input[type="text"], input[type="tel"], textarea {
             width: 100%;
             padding: 11px 14px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(12, 12, 16, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 10px;
             color: #f8fafc;
             font-size: 14px;
             outline: none;
         }
-        input:focus, textarea:focus { border-color: #38bdf8; }
+        input:focus, textarea:focus { border-color: #818cf8; }
 
         .btn-confirm-order {
             width: 100%;
@@ -186,7 +186,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
         .empty-cart-box {
             text-align: center;
             padding: 50px 20px;
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(12, 12, 16, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 18px;
         }
@@ -194,7 +194,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             display: inline-block;
             margin-top: 18px;
             padding: 12px 24px;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
             color: #fff;
             border-radius: 10px;
             text-decoration: none;
@@ -203,8 +203,8 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
 
         /* Payment Box Glassmorphism Styling */
         .payment-card-box {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(12, 12, 16, 0.65);
+            border: 1px solid rgba(129, 140, 248, 0.25);
             border-radius: 18px;
             padding: 24px;
             backdrop-filter: blur(16px);
@@ -214,7 +214,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
         .payment-header {
             font-size: 20px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #818cf8;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -228,7 +228,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             background: #ffffff;
             padding: 12px;
             border-radius: 16px;
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 0 25px rgba(129, 140, 248, 0.25);
             display: inline-block;
             margin-bottom: 16px;
             transition: all 0.3s ease;
@@ -240,17 +240,17 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(24, 24, 27, 0.8);
+            border: 1px solid rgba(129, 140, 248, 0.3);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 12px;
-            color: #38bdf8;
+            color: #818cf8;
             cursor: pointer;
             transition: all 0.2s ease;
             margin-bottom: 20px;
         }
-        .upi-id-pill:hover { background: rgba(56, 189, 248, 0.15); transform: scale(1.03); }
+        .upi-id-pill:hover { background: rgba(129, 140, 248, 0.15); transform: scale(1.03); }
         .upi-apps-title {
             font-size: 12px;
             font-weight: 600;
@@ -281,7 +281,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" . url
         }
         .gpay-btn { background: linear-gradient(135deg, #1a73e8, #4285f4); font-size: 14px; }
         .phonepe-btn { background: linear-gradient(135deg, #5f259f, #7c3aed); }
-        .paytm-btn { background: linear-gradient(135deg, #00b9f1, #0284c7); }
+        .paytm-btn { background: linear-gradient(135deg, #00b9f1, #4f46e5); }
         .any-upi-btn { background: linear-gradient(135deg, #10b981, #059669); }
         .app-btn:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
         .app-btn:active { transform: translateY(0); }
@@ -607,9 +607,9 @@ function openUpiApp(app) {
         const qrBox = document.getElementById('qrWrapperBox');
         if (qrBox) {
             qrBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            qrBox.style.boxShadow = '0 0 35px #38bdf8';
+            qrBox.style.boxShadow = '0 0 35px #818cf8';
             setTimeout(() => {
-                qrBox.style.boxShadow = '0 0 25px rgba(56, 189, 248, 0.25)';
+                qrBox.style.boxShadow = '0 0 25px rgba(129, 140, 248, 0.25)';
             }, 2000);
         }
     }
