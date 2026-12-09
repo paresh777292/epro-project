@@ -479,3 +479,15 @@ if (!function_exists('epro_bootstrap_database')) {
         }
     }
 }
+
+if (!function_exists('epro_asset_url')) {
+    /**
+     * Resolve a cache-busted asset URL (?v=filemtime) so browser caches never serve stale CSS/JS after deploys.
+     */
+    function epro_asset_url($rel_path) {
+        $clean = ltrim(str_replace('\\', '/', $rel_path), '/');
+        $full = dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $clean);
+        $ver = is_file($full) ? filemtime($full) : time();
+        return epro_base_url() . '/' . $clean . '?v=' . $ver;
+    }
+}

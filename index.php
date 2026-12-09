@@ -39,7 +39,7 @@ if (isset($conn) && $conn) {
     <!-- Google Fonts & Font Awesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(epro_asset_url('assets/css/glass.css')); ?>">
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior: smooth; }
 
@@ -137,6 +137,37 @@ if (isset($conn) && $conn) {
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
+        }
+        .hero-actions a.btn-primary,
+        a.btn-primary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(129, 140, 248, 0.28);
+        }
+        .hero-actions a.btn-ghost,
+        a.btn-ghost {
+            padding: 11px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
+            background: rgba(24, 24, 27, 0.55);
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .container { max-width: 1200px; margin: auto; padding: 0 20px; }
@@ -520,8 +551,7 @@ if (isset($conn) && $conn) {
         </p>
     </div>
 </div>
-<script src="assets/js/script.js"></script>
-<!-- index.php ke liye: <script src="assets/js/script.js"></script> -->
+<script src="<?php echo htmlspecialchars(epro_asset_url('assets/js/script.js')); ?>"></script>
 <?php include __DIR__ . '/includes/left_sidebar.php'; ?>
 </body>
 

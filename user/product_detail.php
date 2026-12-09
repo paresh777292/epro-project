@@ -68,10 +68,10 @@ if (!empty($user_name)) {
     <title><?php echo htmlspecialchars($product['name']); ?> | E-PRO</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($epro_base); ?>/assets/css/glass.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(epro_asset_url('assets/css/glass.css')); ?>">
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/toast.js"></script>
     <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/stars.js"></script>
-    <script src="<?php echo htmlspecialchars($epro_base); ?>/assets/js/script.js"></script>
+    <script src="<?php echo htmlspecialchars(epro_asset_url('assets/js/script.js')); ?>"></script>
     <style>
         * {
             margin: 0;

@@ -260,6 +260,8 @@ body.glass-page {
     margin: 12px 0;
 }
 
+a.btn-primary,
+button.btn-primary,
 .btn-primary,
 .glass-btn {
     padding: 11px 22px;
@@ -296,6 +298,8 @@ body.glass-page {
     transform: scale(0.97);
 }
 
+a.btn-buy,
+button.btn-buy,
 .btn-buy {
     padding: 11px 22px;
     border: none;
@@ -323,10 +327,12 @@ body.glass-page {
     transform: scale(0.97);
 }
 
+a.btn-ghost,
+button.btn-ghost,
 .btn-ghost {
-    background: transparent;
+    background: rgba(24, 24, 27, 0.55);
     color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 12px;
     padding: 10px 20px;
     font-weight: 600;
